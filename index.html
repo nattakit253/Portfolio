@@ -5,7 +5,7 @@
 <title>Nattakit Paksubsri — IT Support & Systems Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:dark;
@@ -13,17 +13,17 @@
   --bg-soft:#1a1a1f;
   --panel:#1c1c22;
   --ink:#ffffff;
-  --muted:#8e8e9a;
-  --dim:#464652;
+  --muted:#9e9ead;
+  --dim:#525260;
   --line:#2b2b35;
   --accent:#8b5cf6;
   --accent-2:#c084fc;
   --accent-dark:#2e1065;
   --accent-glow:rgba(139,92,246,.38);
   --grid:rgba(139,92,246,.08);
-  --display:'Anton',Impact,sans-serif;
-  --sans:'Plus Jakarta Sans',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --display:'Anton','Noto Sans Thai',sans-serif;
+  --sans:'Plus Jakarta Sans','Noto Sans Thai',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Noto Sans Thai',ui-monospace,monospace;
 }
 :root[data-accent=emerald]{
   --accent:#10b981;
@@ -39,7 +39,7 @@
   --panel:#ffffff;
   --ink:#141418;
   --muted:#5c5c6b;
-  --dim:#b4b4c2;
+  --dim:#9e9eb0;
   --line:#d8d8e2;
 }
 
@@ -49,7 +49,7 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--ink);
-  font:16px/1.6 var(--sans);
+  font:15.5px/1.75 var(--sans);
   overflow-x:hidden;
   position:relative;
   transition:background-color .35s ease,color .35s ease;
@@ -58,7 +58,6 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
-/* Scroll Progress & Ambient Cursor Glow */
 .scroll-progress{
   position:fixed;top:0;left:0;height:3px;width:0%;
   background:linear-gradient(90deg,var(--accent),var(--accent-2));
@@ -76,7 +75,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* Header Navigation */
 header{
   position:sticky;top:0;z-index:30;
-  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  background:color-mix(in srgb,var(--bg) 84%,transparent);
   backdrop-filter:blur(14px);
   border-bottom:1px solid var(--line);
 }
@@ -85,16 +84,16 @@ nav{
   min-height:74px;gap:16px;flex-wrap:wrap;
 }
 .brand{
-  font:800 22px var(--display);
+  font:800 21px var(--sans);
   letter-spacing:.04em;
-  display:inline-flex;align-items:center;gap:8px;
+  display:inline-flex;align-items:center;gap:6px;
   text-transform:uppercase;
 }
 .brand span{color:var(--accent)}
-.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links{display:flex;align-items:center;gap:28px}
 .nav-links a{
-  font:600 12px var(--mono);
-  letter-spacing:.12em;
+  font:600 12.5px var(--mono);
+  letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--muted);
   position:relative;
@@ -108,7 +107,7 @@ nav{
 .nav-links a:hover{color:var(--ink)}
 .nav-links a:hover::after{width:100%}
 
-.nav-tools{display:flex;align-items:center;gap:10px}
+.nav-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pill-btn{
   display:inline-flex;align-items:center;justify-content:center;
   height:38px;padding:0 12px;border-radius:6px;
@@ -116,7 +115,10 @@ nav{
   font:600 12px var(--mono);color:var(--muted);
   transition:all .22s ease;
 }
-.pill-btn:hover{border-color:var(--accent);color:var(--ink);transform:translateY(-2px)}
+.pill-btn:hover,.pill-btn[aria-pressed=true]{
+  border-color:var(--accent);color:var(--ink);
+  box-shadow:0 0 14px -4px var(--accent-glow);
+}
 
 .cta-split{
   display:inline-flex;align-items:stretch;height:40px;
@@ -134,8 +136,8 @@ nav{
   background:var(--accent);color:#fff;font-weight:700;
 }
 .cta-split .cta-text{
-  padding:0 16px;display:grid;place-items:center;
-  font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  padding:0 15px;display:grid;place-items:center;
+  font:700 11.5px var(--mono);letter-spacing:.08em;
 }
 
 /* Status Telemetry Strip */
@@ -165,7 +167,7 @@ nav{
   display:flex;flex-direction:column;justify-content:space-between;
   border-bottom:1px solid var(--line);
   overflow:hidden;
-  padding-bottom:28px;
+  padding-bottom:32px;
   background-image:
     linear-gradient(var(--grid) 1px,transparent 1px),
     linear-gradient(90deg,var(--grid) 1px,transparent 1px);
@@ -193,31 +195,41 @@ nav{
 
 .hero-stage{
   display:grid;
-  grid-template-columns:1.05fr .95fr;
+  grid-template-columns:1.08fr .92fr;
   align-items:center;
-  gap:24px;
-  padding-top:32px;
+  gap:28px;
+  padding-top:34px;
   position:relative;
   z-index:3;
 }
 
-.hero-copy{padding-bottom:24px}
+.hero-copy{padding-bottom:34px}
 .kicker{
   display:inline-flex;align-items:center;gap:10px;
-  font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  font:700 12.5px var(--mono);letter-spacing:.08em;
   color:var(--ink);margin-bottom:16px;
 }
 .kicker-sq{
   width:9px;height:9px;background:var(--accent);
   box-shadow:0 0 12px var(--accent);
+  flex-shrink:0;
 }
+
 .hero-headline{
   font-family:var(--display);
-  font-size:clamp(44px,5.8vw,82px);
-  line-height:.98;
+  font-size:clamp(44px,5.6vw,78px);
+  line-height:1.02;
   letter-spacing:.01em;
   text-transform:uppercase;
   margin:0 0 18px;
+}
+html[lang="th"] .hero-headline{
+  font-family:'Noto Sans Thai',var(--sans);
+  font-weight:800;
+  font-size:clamp(34px,4.2vw,56px);
+  line-height:1.22;
+  letter-spacing:-.02em;
+  text-transform:none;
 }
 .hero-headline .bright{color:var(--ink)}
 .hero-headline .dim{
@@ -234,10 +246,10 @@ nav{
 }
 .hero-bio{
   color:var(--muted);
-  max-width:480px;
+  max-width:520px;
   font-size:15px;
-  line-height:1.65;
-  margin:0 0 24px;
+  line-height:1.78;
+  margin:0 0 26px;
 }
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px}
 
@@ -245,7 +257,7 @@ nav{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   min-height:44px;padding:0 18px;border-radius:6px;
   border:1px solid var(--line);background:var(--panel);
-  font:600 13px var(--mono);letter-spacing:.04em;
+  font:600 13px var(--mono);letter-spacing:.02em;
   position:relative;overflow:hidden;
   transition:transform .22s cubic-bezier(.2,.8,.2,1),border-color .22s,box-shadow .22s,background-color .22s;
 }
@@ -266,11 +278,11 @@ nav{
   box-shadow:0 8px 24px -4px var(--accent-glow);
 }
 
-/* Portrait Stage for Transparent PNG */
+/* ================= GHOST / SPIRIT PORTRAIT STAGE ================= */
 .portrait-stage{
   position:relative;
   display:flex;align-items:flex-end;justify-content:center;
-  min-height:450px;
+  min-height:440px;
   perspective:1000px;
 }
 .orb-backdrop{
@@ -279,14 +291,31 @@ nav{
   width:min(420px,82vw);height:min(420px,82vw);
   transform:translate(-50%,-52%);
   border-radius:50%;
-  background:radial-gradient(circle at 28% 28%,var(--accent-2) 0%,var(--accent) 42%,var(--accent-dark) 82%,transparent 100%);
-  box-shadow:0 0 90px -10px var(--accent-glow);
+  background:radial-gradient(circle at 28% 28%,var(--accent-2) 0%,var(--accent) 44%,var(--accent-dark) 82%,transparent 100%);
+  box-shadow:0 0 95px -8px var(--accent-glow);
   animation:orbPulse 5s ease-in-out infinite;
-  transition:transform .15s ease-out;
+  transition:transform .25s ease-out;
 }
 @keyframes orbPulse{
   0%,100%{transform:translate(-50%,-52%) scale(1)}
-  50%{transform:translate(-50%,-52%) scale(1.035)}
+  50%{transform:translate(-50%,-52%) scale(1.04)}
+}
+
+.spirit-aura{
+  position:absolute;
+  top:48%;left:50%;
+  width:min(370px,76vw);height:min(410px,82vw);
+  transform:translate(-50%,-50%);
+  border-radius:46% 54% 52% 48% / 44% 46% 54% 56%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent-2) 34%,transparent),transparent 72%);
+  filter:blur(22px);
+  animation:morphAura 7s ease-in-out infinite;
+  pointer-events:none;
+  z-index:2;
+}
+@keyframes morphAura{
+  0%,100%{border-radius:46% 54% 52% 48% / 44% 46% 54% 56%;transform:translate(-50%,-50%) scale(1)}
+  50%{border-radius:56% 44% 44% 56% / 52% 42% 58% 48%;transform:translate(-50%,-53%) scale(1.06)}
 }
 
 .tech-ring{
@@ -308,31 +337,60 @@ nav{
   to{transform:translate(-50%,-52%) rotate(360deg)}
 }
 
-/* PNG Cutout Styling (No Box Frame) */
+.spirit-wrap{
+  position:relative;
+  z-index:3;
+  display:flex;align-items:flex-end;justify-content:center;
+  animation:ghostFloat 5.5s ease-in-out infinite;
+  transition:transform .28s ease-out;
+}
+@keyframes ghostFloat{
+  0%,100%{transform:translateY(0px)}
+  50%{transform:translateY(-10px)}
+}
+
 .portrait-img{
-  position:relative;z-index:3;
-  width:min(410px,86vw);
-  max-height:480px;
+  width:min(400px,84vw);
+  max-height:465px;
   object-fit:contain;
   object-position:bottom center;
   background:transparent;
-  filter:contrast(1.04) drop-shadow(0 18px 28px rgba(0,0,0,.6));
-  mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);
-  -webkit-mask-image:linear-gradient(to bottom,#000 86%,transparent 100%);
-  transition:transform .2s ease-out;
+  opacity:.92;
+  filter:
+    contrast(1.02)
+    saturate(.92)
+    drop-shadow(0 0 24px color-mix(in srgb,var(--accent-2) 45%,transparent))
+    drop-shadow(0 18px 32px rgba(0,0,0,.55));
+  -webkit-mask-image:
+    radial-gradient(ellipse 76% 86% at 50% 45%, #000 62%, rgba(0,0,0,.65) 82%, transparent 100%),
+    linear-gradient(to bottom, #000 72%, rgba(0,0,0,.35) 88%, transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:
+    radial-gradient(ellipse 76% 86% at 50% 45%, #000 62%, rgba(0,0,0,.65) 82%, transparent 100%),
+    linear-gradient(to bottom, #000 72%, rgba(0,0,0,.35) 88%, transparent 100%);
+  mask-composite:intersect;
+  transition:opacity .35s ease,filter .35s ease,transform .25s ease-out;
+}
+.portrait-stage:hover .portrait-img{
+  opacity:.98;
+  filter:
+    contrast(1.05)
+    saturate(1.05)
+    drop-shadow(0 0 32px color-mix(in srgb,var(--accent-2) 65%,transparent))
+    drop-shadow(0 20px 36px rgba(0,0,0,.6));
 }
 
 .hire-orb{
   position:absolute;
-  left:8%;bottom:44px;
+  left:8%;bottom:40px;
   z-index:6;
-  width:110px;height:110px;
+  width:112px;height:112px;
+  padding:8px;
   border-radius:50%;
   background:radial-gradient(circle at 30% 30%,var(--accent-2),var(--accent));
   color:#fff;
   display:grid;place-items:center;text-align:center;
-  font:800 11px var(--mono);letter-spacing:.08em;line-height:1.3;
-  text-transform:uppercase;
+  font:700 11px var(--mono);letter-spacing:.04em;line-height:1.35;
   box-shadow:0 14px 34px var(--accent-glow),0 0 0 6px color-mix(in srgb,var(--accent) 20%,transparent);
   animation:floatBadge 3.4s ease-in-out infinite;
   transition:transform .25s ease,box-shadow .25s ease;
@@ -346,18 +404,18 @@ nav{
   50%{transform:translateY(-9px)}
 }
 
-/* Giant Name Banner (Fixed No Bottom Clipping) */
+/* Giant Name Banner */
 .hero-marquee-wrap{
   position:relative;z-index:4;
   width:min(1260px,calc(100% - 32px));
-  margin:-34px auto 0;
+  margin:14px auto 0;
   padding-block:6px;
   pointer-events:none;
   user-select:none;
 }
 .giant-name{
-  font-family:var(--display);
-  font-size:clamp(42px,9.8vw,148px);
+  font-family:'Anton',Impact,sans-serif;
+  font-size:clamp(42px,9.6vw,144px);
   line-height:1;
   letter-spacing:.015em;
   text-transform:uppercase;
@@ -375,11 +433,222 @@ nav{
   to{background-position:220% center}
 }
 
+/* ================= FLOATING VINYL MUSIC PLAYER ================= */
+.music-dock{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:45;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:8px 12px 8px 9px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--panel) 84%,transparent);
+  backdrop-filter:blur(14px);
+  border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+  box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 22px -6px var(--accent-glow);
+  opacity:.9;
+  transition:opacity .25s ease,transform .25s ease,border-color .25s ease,padding .25s ease;
+}
+.music-dock:hover{
+  opacity:1;
+  border-color:var(--accent);
+  transform:translateY(-2px);
+}
+.music-dock.minimized{
+  padding:7px;
+  gap:0;
+}
+.music-dock.minimized .music-controls,
+.music-dock.minimized .music-meta{
+  display:none;
+}
+
+.vinyl-btn{
+  position:relative;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1.5px solid color-mix(in srgb,var(--accent-2) 60%,transparent);
+  padding:0;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle at center,var(--accent) 0%,var(--accent) 22%,#111115 24%,#1d1d24 38%,#111115 40%,#23232c 56%,#111115 58%,#1a1a22 100%);
+  box-shadow:0 0 14px var(--accent-glow);
+  animation:vinylSpin 4.5s linear infinite;
+  animation-play-state:paused;
+}
+.music-dock.playing .vinyl-btn{
+  animation-play-state:running;
+}
+@keyframes vinylSpin{
+  to{transform:rotate(360deg)}
+}
+.vinyl-btn::after{
+  content:'';
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 6px #fff;
+}
+.vinyl-state-badge{
+  position:absolute;
+  right:-2px;
+  bottom:-2px;
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--accent);
+  color:#fff;
+  font:700 9px var(--mono);
+  display:grid;
+  place-items:center;
+  border:1.5px solid var(--bg);
+}
+
+.music-meta{
+  display:flex;
+  flex-direction:column;
+  max-width:136px;
+  overflow:hidden;
+}
+.music-title{
+  font:700 11px var(--mono);
+  color:var(--ink);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.music-sub{
+  font:10px var(--mono);
+  color:var(--accent-2);
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.eq-bars{
+  display:inline-flex;
+  align-items:flex-end;
+  gap:2px;
+  height:9px;
+}
+.eq-bars i{
+  display:block;
+  width:2px;
+  height:3px;
+  background:var(--accent-2);
+  border-radius:1px;
+}
+.music-dock.playing .eq-bars i:nth-child(1){animation:eqBounce .6s ease-in-out infinite}
+.music-dock.playing .eq-bars i:nth-child(2){animation:eqBounce .6s ease-in-out .2s infinite}
+.music-dock.playing .eq-bars i:nth-child(3){animation:eqBounce .6s ease-in-out .4s infinite}
+@keyframes eqBounce{
+  0%,100%{height:3px}
+  50%{height:9px}
+}
+
+.music-controls{
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.mute-btn,.min-btn{
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--bg-soft);
+  color:var(--ink);
+  font:700 12px var(--mono);
+  display:grid;
+  place-items:center;
+  padding:0;
+  transition:border-color .2s,background-color .2s;
+}
+.mute-btn:hover,.min-btn:hover{
+  border-color:var(--accent);
+}
+.vol-wrap{
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.vol-slider{
+  -webkit-appearance:none;
+  appearance:none;
+  width:64px;
+  height:4px;
+  border-radius:999px;
+  background:var(--line);
+  outline:none;
+  cursor:pointer;
+}
+.vol-slider::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent-2);
+  border:2px solid #fff;
+  box-shadow:0 0 8px var(--accent);
+}
+.vol-slider::-moz-range-thumb{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent-2);
+  border:2px solid #fff;
+}
+.vol-pct{
+  font:600 10px var(--mono);
+  color:var(--muted);
+  min-width:28px;
+  text-align:right;
+}
+
+/* Keep iframe small but active inside viewport corner so browsers don't throttle playback */
+.yt-frame-slot{
+  position:fixed;
+  right:20px;
+  bottom:74px;
+  width:16px;
+  height:16px;
+  opacity:.01;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:1;
+}
+.yt-frame-slot iframe{
+  width:16px;
+  height:16px;
+  border:0;
+}
+
 /* ================= CONTENT SECTIONS ================= */
 section.content{padding-block:68px;border-bottom:1px solid var(--line);position:relative;z-index:2}
-.label{font:700 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-h2{font-family:var(--display);font-size:clamp(34px,4.8vw,58px);line-height:1.05;letter-spacing:.01em;text-transform:uppercase;margin:8px 0}
-h3{margin:0;font-weight:700}
+.label{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h2{
+  font-family:var(--display);
+  font-size:clamp(34px,4.6vw,56px);
+  line-height:1.12;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  margin:8px 0;
+}
+html[lang="th"] h2{
+  font-family:'Noto Sans Thai',var(--sans);
+  font-weight:800;
+  font-size:clamp(28px,3.6vw,44px);
+  line-height:1.25;
+  letter-spacing:-.02em;
+  text-transform:none;
+}
+h3{margin:0;font-weight:700;line-height:1.4}
 p{margin:0}
 .muted{color:var(--muted)}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
@@ -414,8 +683,8 @@ p{margin:0}
 .art svg{width:220px;max-width:85%;height:135px;color:var(--accent);transition:transform .35s ease}
 .card:hover .art svg{transform:scale(1.08)}
 .card-body{display:flex;flex-direction:column;flex:1;padding:20px}
-.card-body h3{font-size:20px;margin:8px 0}
-.card-body p.muted{flex:1;font-size:14px}
+.card-body h3{font-size:19.5px;margin:8px 0}
+.card-body p.muted{flex:1;font-size:14px;line-height:1.7}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .tag{font:11px var(--mono);padding:5px 8px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
 .card:hover .tag{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));color:var(--ink)}
@@ -443,10 +712,10 @@ details:hover{border-color:var(--accent)}
 details summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details summary::after{content:'+';font:700 18px var(--mono);color:var(--accent)}
 details[open] summary::after{content:'−'}
-details p{margin-top:10px;font-size:14px}
+details p{margin-top:10px;font-size:14px;line-height:1.7}
 
 .journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-.journey-col-title{font:700 13px var(--mono);color:var(--accent);margin-bottom:20px;letter-spacing:.1em;text-transform:uppercase}
+.journey-col-title{font:700 13px var(--mono);color:var(--accent);margin-bottom:20px;letter-spacing:.08em;text-transform:uppercase}
 .timeline{border-left:1px solid var(--line);margin-left:6px;padding-left:24px;display:grid;gap:24px}
 .milestone{position:relative;transition:transform .22s ease}
 .milestone:hover{transform:translateX(5px)}
@@ -454,8 +723,8 @@ details p{margin-top:10px;font-size:14px}
   content:'';position:absolute;left:-29px;top:7px;width:9px;height:9px;
   background:var(--accent);border-radius:50%;box-shadow:0 0 10px var(--accent);
 }
-.milestone h3{font-size:18px;margin:4px 0 6px}
-.milestone p{font-size:14px}
+.milestone h3{font-size:17.5px;margin:4px 0 6px}
+.milestone p{font-size:14px;line-height:1.7}
 
 .contact-box{
   padding:32px;display:flex;justify-content:space-between;align-items:center;
@@ -464,7 +733,7 @@ details p{margin-top:10px;font-size:14px}
 }
 .contact-actions{display:flex;flex-wrap:wrap;gap:12px}
 
-footer{padding:26px 0;color:var(--muted);font:12px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{padding:26px 0 76px;color:var(--muted);font:12px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 dialog{
   width:min(620px,calc(100% - 24px));max-height:85vh;overflow:auto;
@@ -475,20 +744,20 @@ dialog{
 dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
 .close{float:right}
 .toast:not(:empty){
-  position:fixed;bottom:20px;right:20px;border:1px solid var(--accent);
+  position:fixed;bottom:82px;right:20px;border:1px solid var(--accent);
   background:var(--panel);padding:12px 18px;border-radius:8px;z-index:50;
   font:13px var(--mono);box-shadow:0 12px 28px rgba(0,0,0,.5);
 }
 
-/* Responsive */
 @media(max-width:960px){
   .hero-stage{grid-template-columns:1fr;text-align:center;padding-top:28px}
+  .hero-copy{padding-bottom:16px}
   .kicker{justify-content:center}
   .hero-bio{margin-inline:auto}
   .hero-btns{justify-content:center}
   .portrait-stage{min-height:380px}
-  .hire-orb{left:14%;bottom:36px;width:96px;height:96px;font-size:10px}
-  .hero-marquee-wrap{margin-top:-24px}
+  .hire-orb{left:14%;bottom:36px;width:98px;height:98px;font-size:10px}
+  .hero-marquee-wrap{margin-top:16px}
   .giant-name{white-space:normal;font-size:clamp(42px,11vw,92px)}
   .grid,.about-split,.journey-grid{grid-template-columns:1fr}
 }
@@ -496,16 +765,19 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
   .wrap{width:calc(100% - 32px)}
   .nav-links{display:none}
   .skills-grid{grid-template-columns:1fr}
-  .hire-orb{left:6%;bottom:24px;width:86px;height:86px}
+  .hire-orb{left:6%;bottom:24px;width:88px;height:88px}
+  .music-dock{right:12px;bottom:12px;padding:6px 10px 6px 7px}
+  .music-meta{max-width:86px}
+  .vol-slider{width:46px}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero,.dot,.orb-backdrop,.tech-ring,.hire-orb,.giant-name,.data-flow,.node-pulse,.particles span{animation:none!important}
+  .hero,.dot,.orb-backdrop,.spirit-aura,.spirit-wrap,.tech-ring,.hire-orb,.giant-name,.data-flow,.node-pulse,.particles span,.vinyl-btn{animation:none!important}
   .reveal{opacity:1;transform:none}
 }
 @page{size:A4;margin:14mm}
 @media print{
   :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#ccc;--accent:#5b21b6}
-  header,.status-bar,.hero-btns,.filters,.schematic,.art,.hire-orb,.tech-ring,.particles,.scroll-progress,.ambient-glow,dialog,.toast,footer{display:none!important}
+  header,.status-bar,.hero-btns,.filters,.schematic,.art,.hire-orb,.tech-ring,.spirit-aura,.particles,.scroll-progress,.ambient-glow,.music-dock,.yt-frame-slot,dialog,.toast,footer{display:none!important}
   .hero{min-height:auto;background:none}
   .hero-stage{grid-template-columns:1.2fr .8fr;padding:0}
   .portrait-img{max-height:220px;mask-image:none;-webkit-mask-image:none}
@@ -518,21 +790,49 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
 <div class="scroll-progress" id="scroll-progress"></div>
 <div class="ambient-glow"></div>
 
+<!-- YouTube Player Container -->
+<div class="yt-frame-slot" aria-hidden="true">
+  <div id="yt-bgm-player"></div>
+</div>
+
+<!-- Floating Vinyl Turntable Music Player -->
+<aside class="music-dock" id="music-dock" aria-label="Background music player">
+  <button class="vinyl-btn" id="music-play-btn" title="Play / Pause Music" aria-label="Play or pause background music">
+    <span class="vinyl-state-badge" id="vinyl-badge">▶</span>
+  </button>
+  <div class="music-meta">
+    <span class="music-title" id="music-title">Groove Pop BGM</span>
+    <span class="music-sub">
+      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="music-status" data-i18n="musicReady">CLICK TO PLAY</span>
+    </span>
+  </div>
+  <div class="music-controls">
+    <button class="mute-btn" id="music-mute-btn" title="Mute / Unmute" aria-label="Mute or unmute">🔊</button>
+    <div class="vol-wrap">
+      <input class="vol-slider" id="music-vol" type="range" min="0" max="100" value="10" aria-label="Music volume">
+      <span class="vol-pct" id="music-vol-pct">10%</span>
+    </div>
+  </div>
+  <button class="min-btn" id="music-min-btn" title="Minimize / Expand Player" aria-label="Toggle compact player">−</button>
+</aside>
+
 <header>
   <nav class="wrap" aria-label="Main navigation">
     <a class="brand" href="#top">NATTAKIT<span>.IT</span></a>
     <div class="nav-links">
-      <a href="#projects">Works</a>
-      <a href="#skills">Toolkit</a>
-      <a href="#journey">Experience</a>
-      <a href="#contact">Contact</a>
+      <a href="#projects" data-i18n="navWorks">Works</a>
+      <a href="#skills" data-i18n="navSkills">Toolkit</a>
+      <a href="#journey" data-i18n="navJourney">Experience</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
     </div>
     <div class="nav-tools">
+      <button class="pill-btn" id="lang-toggle" aria-label="Switch Language">🌐 TH / EN</button>
       <button class="pill-btn" id="accent-toggle" title="Switch Violet / Emerald">● VIOLET</button>
       <button class="pill-btn" id="theme" aria-label="Toggle theme" aria-pressed="false">☀</button>
       <a class="cta-split" href="#contact">
         <span class="cta-icon">→</span>
-        <span class="cta-text">LET'S TALK</span>
+        <span class="cta-text" data-i18n="letsTalk">LET'S TALK</span>
       </a>
     </div>
   </nav>
@@ -540,9 +840,9 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
 
 <div class="status-bar">
   <div class="wrap">
-    <span><i class="dot"></i><span id="availability">Available for Work</span></span>
-    <span>// SYSTEM STATUS: ONLINE · LOCAL TIME <time id="uptime">00:00:00</time></span>
-    <span id="location">CHONBURI, TH</span>
+    <span><i class="dot"></i><span id="availability"></span></span>
+    <span><span data-i18n="statusLabel">// SYSTEM STATUS: ONLINE · LOCAL TIME</span> <time id="uptime">00:00:00</time></span>
+    <span id="location"></span>
   </div>
 </div>
 
@@ -558,27 +858,26 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
 
     <div class="wrap hero-stage">
       <div class="hero-copy">
-        <div class="kicker"><span class="kicker-sq"></span> IT SUPPORT &amp; SYSTEMS ENGINEER</div>
-        <h1 class="hero-headline">
-          <span class="bright">RELIABLE</span> <span class="dim">SYSTEMS</span><br>
-          <span class="dim">BUILT FOR ZERO</span><br>
-          <span class="dim">DOWNTIME</span>
-        </h1>
-        <div class="role-ticker" id="role">IT Support Specialist / Onsite Service Engineer / Software Tester</div>
+        <div class="kicker"><span class="kicker-sq"></span> <span data-i18n="kicker">IT SUPPORT &amp; SYSTEMS ENGINEER</span></div>
+        <h1 class="hero-headline" id="hero-headline"></h1>
+        <div class="role-ticker" id="role"></div>
         <p class="hero-bio" id="bio"></p>
         <div class="hero-btns">
-          <a class="btn primary" href="#projects">Explore Works ↘</a>
-          <a class="btn" id="download-resume" href="./Resume_Nattakit_Paksubsri.pdf" download>Download Resume (PDF) ⬇</a>
-          <button class="btn" id="copy">Copy Email</button>
-          <button class="btn" id="print">Print PDF</button>
+          <a class="btn primary" href="#projects" data-i18n="exploreWorks">Explore Works ↘</a>
+          <a class="btn" id="download-resume" href="./Resume_Nattakit_Paksubsri.pdf" download data-i18n="downloadResume">Download Resume (PDF) ⬇</a>
+          <button class="btn" id="copy" data-i18n="copyEmail">Copy Email</button>
+          <button class="btn" id="print" data-i18n="printPdf">Print PDF</button>
         </div>
       </div>
 
       <div class="portrait-stage" id="portrait-stage">
         <div class="orb-backdrop" id="orb-backdrop"></div>
+        <div class="spirit-aura"></div>
         <div class="tech-ring"></div>
-        <img class="portrait-img" id="portrait-img" src="./B1.png" alt="Nattakit Paksubsri">
-        <a class="hire-orb" href="#contact">HIRE ME<br>NOW ↗</a>
+        <div class="spirit-wrap" id="spirit-wrap">
+          <img class="portrait-img" id="portrait-img" src="./B1.png" alt="Nattakit Paksubsri">
+        </div>
+        <a class="hire-orb" href="#contact" data-i18n="hireMe">HIRE ME<br>NOW ↗</a>
       </div>
     </div>
 
@@ -592,9 +891,9 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="label">01 / SELECTED WORKS</div>
-          <h2>Projects &amp; Infrastructure</h2>
-          <p class="muted">Practical engineering across full-stack web apps, IoT telemetry, and enterprise IT support.</p>
+          <div class="label" data-i18n="sec1Label">01 / SELECTED WORKS</div>
+          <h2 data-i18n="sec1Title">Projects &amp; Infrastructure</h2>
+          <p class="muted" data-i18n="sec1Sub">Practical engineering across full-stack web apps, IoT telemetry, and enterprise IT support.</p>
         </div>
         <span class="label" id="count" role="status"></span>
       </div>
@@ -608,13 +907,13 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="label">02 / TECHNICAL TOOLKIT</div>
-          <h2>Skills &amp; Architecture</h2>
+          <div class="label" data-i18n="sec2Label">02 / TECHNICAL TOOLKIT</div>
+          <h2 data-i18n="sec2Title">Skills &amp; Architecture</h2>
         </div>
       </div>
       <div class="about-split">
         <figure class="schematic">
-          <figcaption><span>system_topology.svg</span><span style="color:var(--accent)">● LIVE TELEMETRY</span></figcaption>
+          <figcaption><span>system_topology.svg</span><span style="color:var(--accent)" data-i18n="liveTelemetry">● LIVE TELEMETRY</span></figcaption>
           <div id="topology"></div>
         </figure>
         <div class="skills-grid" id="skill-list"></div>
@@ -627,17 +926,17 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <div class="label">03 / CAREER &amp; EDUCATION</div>
-          <h2>Experience Timeline</h2>
+          <div class="label" data-i18n="sec3Label">03 / CAREER &amp; EDUCATION</div>
+          <h2 data-i18n="sec3Title">Experience Timeline</h2>
         </div>
       </div>
       <div class="journey-grid">
         <div>
-          <div class="journey-col-title">// Work Experience</div>
+          <div class="journey-col-title" data-i18n="workCol">// Work Experience</div>
           <div class="timeline" id="timeline"></div>
         </div>
         <div>
-          <div class="journey-col-title">// Education</div>
+          <div class="journey-col-title" data-i18n="eduCol">// Education</div>
           <div class="timeline" id="education-list"></div>
         </div>
       </div>
@@ -649,8 +948,8 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
     <div class="wrap">
       <div class="contact-box">
         <div>
-          <div class="label">04 / GET IN TOUCH</div>
-          <h2>Let's Work Together</h2>
+          <div class="label" data-i18n="sec4Label">04 / GET IN TOUCH</div>
+          <h2 data-i18n="sec4Title">Let's Work Together</h2>
           <p class="muted" id="email">nattakit253@gmail.com</p>
         </div>
         <div class="contact-actions" id="links"></div>
@@ -661,7 +960,7 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
 
 <footer class="wrap">
   <span id="footer"></span>
-  <span>DESIGNED FOR HIGH-TECH IT &amp; ENGINEERING</span>
+  <span data-i18n="footerTag">DESIGNED FOR HIGH-TECH IT &amp; ENGINEERING</span>
 </footer>
 
 <dialog id="detail" aria-labelledby="detail-title">
@@ -672,94 +971,221 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script>
-const portfolioData = {
+const i18n = {
+  en: {
+    navWorks: 'Works',
+    navSkills: 'Toolkit',
+    navJourney: 'Experience',
+    navContact: 'Contact',
+    letsTalk: "LET'S TALK",
+    availability: 'Available for Work',
+    statusLabel: '// SYSTEM STATUS: ONLINE · LOCAL TIME',
+    location: 'CHONBURI, TH',
+    kicker: 'IT SUPPORT & SYSTEMS ENGINEER',
+    headline: '<span class="bright">RELIABLE</span> <span class="dim">SYSTEMS</span><br><span class="dim">BUILT FOR ZERO</span><br><span class="dim">DOWNTIME</span>',
+    role: 'IT Support Specialist / Onsite Service Engineer / Software Tester',
+    bio: 'Results-oriented IT Support Specialist with hands-on experience in hardware/software troubleshooting, onsite technical services (Dell, Dynabook, MSI), and network installation. A recent Business Computer graduate with strong analytical skills, software testing capabilities, and foundational web/IoT development knowledge.',
+    exploreWorks: 'Explore Works ↘',
+    downloadResume: 'Download Resume (PDF) ⬇',
+    copyEmail: 'Copy Email',
+    printPdf: 'Print PDF',
+    hireMe: 'HIRE ME<br>NOW ↗',
+    musicReady: 'TAP DISC TO PLAY',
+    musicPlaying: 'PLAYING',
+    musicPaused: 'PAUSED',
+    musicMuted: 'MUTED',
+    musicBlocked: 'TAP DISC TO UNLOCK',
+    sec1Label: '01 / SELECTED WORKS',
+    sec1Title: 'Projects & Infrastructure',
+    sec1Sub: 'Practical engineering across full-stack web apps, IoT telemetry, and enterprise IT support.',
+    countSuffix: 'PROJECTS',
+    filterAll: 'All',
+    sec2Label: '02 / TECHNICAL TOOLKIT',
+    sec2Title: 'Skills & Architecture',
+    liveTelemetry: '● LIVE TELEMETRY',
+    sec3Label: '03 / CAREER & EDUCATION',
+    sec3Title: 'Experience Timeline',
+    workCol: '// Work Experience',
+    eduCol: '// Education',
+    sec4Label: '04 / GET IN TOUCH',
+    sec4Title: "Let's Work Together",
+    sendEmail: 'Send Email ↗',
+    copiedToast: 'Email copied to clipboard.',
+    archTitle: 'System architecture',
+    footerTag: 'DESIGNED FOR HIGH-TECH IT & ENGINEERING',
+    categories: ['Web & Full-Stack', 'IoT & Hardware', 'IT Support & Network'],
+    projects: [
+      { title: 'OSM Management System', category: 'Web & Full-Stack', intro: 'A full-stack web application for online store operations built with Next.js, Node.js, and MySQL, featuring role-based access control (CEO, Manager, Store).', architecture: 'A Next.js client communicates with a Node.js REST API that validates requests and manages inventory, orders, and user roles in MySQL.', stack: ['Next.js', 'Node.js', 'MySQL'] },
+      { title: 'IoT Management & Predictive Analytics', category: 'IoT & Hardware', intro: 'An integrated IoT hardware and data monitoring system developed with Arduino IDE and Python for real-time tracking and predictive analytics.', architecture: 'Microcontrollers (ESP32/Arduino) read environmental sensors and transmit real-time telemetry to a Python analytics pipeline for threshold alerts and trend prediction.', stack: ['Arduino / ESP32', 'Sensors', 'Python'] },
+      { title: 'Enterprise Onsite & Factory IT Support', category: 'IT Support & Network', intro: 'End-to-end hardware diagnostics, multi-brand system maintenance (Dell, Dynabook, MSI), and industrial network infrastructure deployment.', architecture: 'Structured diagnostics workflow covering component-level hardware replacement, OS deployment, and segmented factory/office LAN connectivity.', stack: ['Hardware Diagnostics', 'Dell / MSI', 'Network Setup'] }
+    ],
+    skills: [
+      { name: 'Programming', stack: ['Python', 'C#', 'SQL', 'C++', 'JavaScript'], detail: 'Automation scripts, web application logic, database queries, and embedded microcontroller firmware.' },
+      { name: 'Frameworks & Databases', stack: ['React', 'Node.js', 'Next.js', 'Streamlit', 'MySQL'], detail: 'Full-stack web interfaces, REST APIs, data dashboards, and relational database management.' },
+      { name: 'IT Support & Infrastructure', stack: ['Windows OS', 'Hardware Repair', 'Dell / MSI', 'TCP/IP & LAN'], detail: 'Multi-brand hardware diagnostics, OS/software troubleshooting, onsite maintenance, and LAN/router setup.' },
+      { name: 'Tools, Testing & IoT', stack: ['Software Testing', 'ESP32 / Arduino', 'Git', 'AI Prompting'], detail: 'System & software testing, embedded IoT prototyping, version control, and AI workflow automation.' }
+    ],
+    timeline: [
+      { company: 'Asys Computer Co., Ltd.', date: '2024 (2567) – Present', title: 'Onsite Service Technician (Dell, Dynabook, MSI)', detail: 'Perform onsite hardware diagnostics, component replacements, and system assembly for enterprise and end-user devices, specializing in Dell products.' },
+      { company: 'SIXSIGMA SYSTEMS Co., Ltd.', date: '2023 – 2024 (2566 – 2567)', title: 'IT Support Specialist (Onsite at Siam Toyota Manufacturing)', detail: 'Provided comprehensive hardware and software technical support for factory operations and office staff, minimizing operational downtime.' },
+      { company: 'People One Co., Ltd.', date: '2021 – 2023 (2564 – 2566)', title: 'IT Support Technician (Onsite at Bangkok Komatsu, Amata City Chonburi)', detail: 'Supported end-users with hardware repairs, software installations, and daily IT troubleshooting in an industrial environment.' },
+      { company: 'National Telecom Public Company Limited (NT)', date: '2020 – 2021 (2563 – 2564)', title: 'Internet Network Installer', detail: 'Installed, configured, and tested broadband internet networks and routers for residential and commercial clients.' }
+    ],
+    education: [
+      { institution: 'Bachelor of Business Administration (B.B.A.)', date: 'Graduated 2026 (2569)', degree: 'Major in Business Computer', detail: 'Completed coursework in Data Structures & Algorithms, Information Systems Security, Web Development, and IoT Management & Predictive Analytics capstone project.' },
+      { institution: 'High Vocational Certificate (ปวส.)', date: 'Faculty of Electronics', degree: 'Major in Computer Hardware Technology', detail: 'Focused on computer hardware architecture, electronic circuits, system diagnostics, repair, and network fundamentals.' }
+    ]
+  },
+  th: {
+    navWorks: 'ผลงาน',
+    navSkills: 'ทักษะ',
+    navJourney: 'ประสบการณ์',
+    navContact: 'ติดต่อ',
+    letsTalk: 'ติดต่อเลย',
+    availability: 'พร้อมเริ่มงาน',
+    statusLabel: '// สถานะระบบ: ออนไลน์ · เวลาท้องถิ่น',
+    location: 'ชลบุรี, ประเทศไทย',
+    kicker: 'วิศวกรสนับสนุนไอทีและระบบ',
+    headline: '<span class="bright">ระบบไอทีเสถียร</span><br><span class="dim">พร้อมใช้งานต่อเนื่อง</span><br><span class="dim">ลดเวลาหยุดชะงัก</span>',
+    role: 'IT Support Specialist / Onsite Service Engineer / Software Tester',
+    bio: 'บุคลากรด้าน IT Support ที่มีประสบการณ์ตรงในการแก้ไขปัญหาฮาร์ดแวร์และซอฟต์แวร์ งานบริการนอกสถานที่ (Dell, Dynabook, MSI) และการติดตั้งระบบเครือข่าย จบการศึกษาระดับปริญญาตรีด้านคอมพิวเตอร์ธุรกิจ มีทักษะการวิเคราะห์ ทดสอบซอฟต์แวร์ และพัฒนาเว็บ/IoT',
+    exploreWorks: 'ดูผลงานทั้งหมด ↘',
+    downloadResume: 'ดาวน์โหลดเรซูเม่ (PDF) ⬇',
+    copyEmail: 'คัดลอกอีเมล',
+    printPdf: 'พิมพ์ / บันทึก PDF',
+    hireMe: 'พร้อม<br>ร่วมงาน ↗',
+    musicReady: 'กดแผ่นเสียงเพื่อเล่น',
+    musicPlaying: 'กำลังเล่นเพลง',
+    musicPaused: 'หยุดชั่วคราว',
+    musicMuted: 'ปิดเสียงอยู่',
+    musicBlocked: 'กดแผ่นเสียงเพื่อเปิดเสียง',
+    sec1Label: '01 / ผลงานที่คัดสรร',
+    sec1Title: 'โปรเจกต์และระบบโครงสร้าง',
+    sec1Sub: 'ผลงานระบบจริงทั้งเว็บแอปพลิเคชัน ระบบ IoT วิเคราะห์ข้อมูล และงานสนับสนุนไอทีระดับองค์กร',
+    countSuffix: 'โปรเจกต์',
+    filterAll: 'ทั้งหมด',
+    sec2Label: '02 / ทักษะและเครื่องมือ',
+    sec2Title: 'ทักษะและสถาปัตยกรรมระบบ',
+    liveTelemetry: '● สัญญาณระบบสด',
+    sec3Label: '03 / ประวัติการทำงานและการศึกษา',
+    sec3Title: 'เส้นทางสายอาชีพ',
+    workCol: '// ประสบการณ์ทำงาน',
+    eduCol: '// การศึกษา',
+    sec4Label: '04 / ช่องทางติดต่อ',
+    sec4Title: 'พูดคุยหรือสอบถามข้อมูลเพิ่มเติม',
+    sendEmail: 'ส่งอีเมล ↗',
+    copiedToast: 'คัดลอกที่อยู่อีเมลเรียบร้อยแล้ว',
+    archTitle: 'สถาปัตยกรรมระบบ',
+    footerTag: 'ออกแบบสำหรับงานไอทีและวิศวกรรมสมัยใหม่',
+    categories: ['เว็บและฟูลสแตก', 'IoT และฮาร์ดแวร์', 'IT Support และเครือข่าย'],
+    projects: [
+      { title: 'OSM Management System', category: 'เว็บและฟูลสแตก', intro: 'ระบบบริหารจัดการร้านค้าออนไลน์แบบ Full-Stack พัฒนาด้วย Next.js, Node.js และ MySQL รองรับสิทธิ์ผู้ใช้งานตามบทบาท (CEO, Manager, Store)', architecture: 'ฝั่งไคลเอนต์ Next.js เชื่อมต่อกับ Node.js REST API เพื่อตรวจสอบคำขอ จัดการสต็อก คำสั่งซื้อ และสิทธิ์ผู้ใช้บนฐานข้อมูล MySQL', stack: ['Next.js', 'Node.js', 'MySQL'] },
+      { title: 'IoT Management & Predictive Analytics', category: 'IoT และฮาร์ดแวร์', intro: 'ระบบติดตามข้อมูลและวิเคราะห์แนวโน้มแบบเรียลไทม์ด้วย Arduino IDE และ Python สำหรับงานเซ็นเซอร์และ IoT', architecture: 'ไมโครคอนโทรลเลอร์ (ESP32/Arduino) อ่านค่าจากเซ็นเซอร์และส่งข้อมูลเข้าสู่ไปป์ไลน์ Python เพื่อแจ้งเตือนและพยากรณ์แนวโน้ม', stack: ['Arduino / ESP32', 'Sensors', 'Python'] },
+      { title: 'Enterprise Onsite & Factory IT Support', category: 'IT Support และเครือข่าย', intro: 'งานตรวจเช็กฮาร์ดแวร์ ซ่อมบำรุงอุปกรณ์หลายแบรนด์ (Dell, Dynabook, MSI) และวางระบบเครือข่ายในโรงงานและสำนักงาน', architecture: 'กระบวนการวินิจฉัยอย่างเป็นระบบ ตั้งแต่เปลี่ยนอะไหล่ระดับฮาร์ดแวร์ ติดตั้งระบบปฏิบัติการ ไปจนถึงจัดวางระบบ LAN ในโรงงาน', stack: ['Hardware Diagnostics', 'Dell / MSI', 'Network Setup'] }
+    ],
+    skills: [
+      { name: 'การเขียนโปรแกรม', stack: ['Python', 'C#', 'SQL', 'C++', 'JavaScript'], detail: 'เขียนสคริปต์อัตโนมัติ ลอจิกเว็บแอปพลิเคชัน คำสั่งฐานข้อมูล และเฟิร์มแวร์ไมโครคอนโทรลเลอร์' },
+      { name: 'เฟรมเวิร์กและฐานข้อมูล', stack: ['React', 'Node.js', 'Next.js', 'Streamlit', 'MySQL'], detail: 'พัฒนาหน้าเว็บ Full-Stack, REST API, แดชบอร์ดแสดงผลข้อมูล และบริหารจัดการฐานข้อมูลเชิงสัมพันธ์' },
+      { name: 'งาน IT Support และโครงสร้างพื้นฐาน', stack: ['Windows OS', 'Hardware Repair', 'Dell / MSI', 'TCP/IP & LAN'], detail: 'ตรวจเช็กฮาร์ดแวร์หลายยี่ห้อ แก้ไขปัญหา OS/ซอฟต์แวร์ ซ่อมบำรุงนอกสถานที่ และตั้งค่า LAN/เราเตอร์' },
+      { name: 'เครื่องมือ การทดสอบระบบ และ IoT', stack: ['Software Testing', 'ESP32 / Arduino', 'Git', 'AI Prompting'], detail: 'ทดสอบระบบและซอฟต์แวร์ ทำต้นแบบ IoT ควบคุมเวอร์ชันโค้ด และประยุกต์ใช้ AI ช่วยเพิ่มประสิทธิภาพงาน' }
+    ],
+    timeline: [
+      { company: 'บริษัท เอซิส คอมพิวเตอร์ จำกัด', date: '2567 – ปัจจุบัน', title: 'Onsite Service Technician (Dell, Dynabook, MSI)', detail: 'ตรวจเช็กฮาร์ดแวร์ เปลี่ยนอะไหล่ และประกอบระบบนอกสถานที่สำหรับอุปกรณ์องค์กรและผู้ใช้ทั่วไป โดยเชี่ยวชาญผลิตภัณฑ์ Dell' },
+      { company: 'บริษัท ซิกซ์ซิกม่า ซิสเต็มส์ จำกัด', date: '2566 – 2567', title: 'IT Support Specialist (ประจำโรงงานสยามโตโยต้า)', detail: 'ดูแลและแก้ไขปัญหาฮาร์ดแวร์ ซอฟต์แวร์ และอุปกรณ์ไอทีสำหรับสายการผลิตและสำนักงาน เพื่อลดเวลาหยุดชะงักของระบบ' },
+      { company: 'บริษัท พีเพิล วัน จำกัด', date: '2564 – 2566', title: 'IT Support Technician (ประจำบางกอกโคมัตสึ อมตะซิตี้ ชลบุรี)', detail: 'สนับสนุนผู้ใช้งานด้านการซ่อมฮาร์ดแวร์ ติดตั้งโปรแกรม และแก้ไขปัญหาไอทีประจำวันในสภาพแวดล้อมโรงงานอุตสาหกรรม' },
+      { company: 'บริษัท โทรคมนาคมแห่งชาติ จำกัด (มหาชน) (NT)', date: '2563 – 2564', title: 'เจ้าหน้าที่ติดตั้งเครือข่ายอินเทอร์เน็ต', detail: 'ติดตั้ง ตั้งค่า และทดสอบระบบอินเทอร์เน็ตบรอดแบนด์และเราเตอร์สำหรับลูกค้าบ้านและภาคธุรกิจ' }
+    ],
+    education: [
+      { institution: 'ปริญญาบริหารธุรกิจบัณฑิต (บธ.บ.)', date: 'สำเร็จการศึกษา 2569', degree: 'สาขาวิชาคอมพิวเตอร์ธุรกิจ', detail: 'เรียนด้านโครงสร้างข้อมูลและอัลกอริทึม ความปลอดภัยระบบสารสนเทศ การพัฒนาเว็บ และทำโครงงาน IoT Management & Predictive Analytics' },
+      { institution: 'ประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.)', date: 'แผนกวิชาอิเล็กทรอนิกส์', degree: 'สาขาวิชาเทคโนโลยีฮาร์ดแวร์คอมพิวเตอร์', detail: 'เน้นสถาปัตยกรรมฮาร์ดแวร์คอมพิวเตอร์ วงจรอิเล็กทรอนิกส์ การตรวจซ่อมระบบ และพื้นฐานระบบเครือข่าย' }
+    ]
+  }
+};
+
+const baseMeta = {
   name: 'Nattakit Paksubsri',
-  role: 'IT Support Specialist / Onsite Service Engineer / Software Tester',
-  location: 'CHONBURI, TH',
-  availability: 'Available for Work',
   photo: './B1.png',
   resumeFile: './Resume_Nattakit_Paksubsri.pdf',
-  bio: 'Results-oriented IT Support Specialist with hands-on experience in hardware/software troubleshooting, onsite technical services (Dell, Dynabook, MSI), and network installation. A recent Business Computer graduate with strong analytical skills, software testing capabilities, and foundational web/IoT development knowledge.',
   email: 'nattakit253@gmail.com',
   links: [
     { label: 'GitHub', url: 'https://github.com/nattakit253' },
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nattakit-phaksubsri-448332292/' }
-  ],
-  categories: ['Web & Full-Stack', 'IoT & Hardware', 'IT Support & Network'],
-  projects: [
-    { title: 'OSM Management System', category: 'Web & Full-Stack', intro: 'A full-stack web application for online store operations built with Next.js, Node.js, and MySQL, featuring role-based access control (CEO, Manager, Store).', architecture: 'A Next.js client communicates with a Node.js REST API that validates requests and manages inventory, orders, and user roles in MySQL.', stack: ['Next.js', 'Node.js', 'MySQL']},
-    { title: 'IoT Management & Predictive Analytics', category: 'IoT & Hardware', intro: 'An integrated IoT hardware and data monitoring system developed with Arduino IDE and Python for real-time tracking and predictive analytics.', architecture: 'Microcontrollers (ESP32/Arduino) read environmental sensors and transmit real-time telemetry to a Python analytics pipeline for threshold alerts and trend prediction.', stack: ['Arduino / ESP32', 'Sensors', 'Python']},
-    { title: 'Enterprise Onsite & Factory IT Support', category: 'IT Support & Network', intro: 'End-to-end hardware diagnostics, multi-brand system maintenance (Dell, Dynabook, MSI), and industrial network infrastructure deployment.', architecture: 'Structured diagnostics workflow covering component-level hardware replacement, OS deployment, and segmented factory/office LAN connectivity.', stack: ['Hardware Diagnostics', 'Dell / MSI', 'Network Setup']}
-  ],
-  skills: [
-    { name: 'Programming', stack: ['Python', 'C#', 'SQL', 'C++', 'JavaScript'], detail: 'Automation scripts, web application logic, database queries, and embedded microcontroller firmware.' },
-    { name: 'Frameworks & Databases', stack: ['React', 'Node.js', 'Next.js', 'Streamlit', 'MySQL'], detail: 'Full-stack web interfaces, REST APIs, data dashboards, and relational database management.' },
-    { name: 'IT Support & Infrastructure', stack: ['Windows OS', 'Hardware Repair', 'Dell / MSI', 'TCP/IP & LAN'], detail: 'Multi-brand hardware diagnostics, OS/software troubleshooting, onsite maintenance, and LAN/router setup.' },
-    { name: 'Tools, Testing & IoT', stack: ['Software Testing', 'ESP32 / Arduino', 'Git', 'AI Prompting'], detail: 'System & software testing, embedded IoT prototyping, version control, and AI workflow automation.' }
-  ],
-  timeline: [
-    { company: 'Asys Computer Co., Ltd.', date: '2024 (2567) – Present', title: 'Onsite Service Technician (Dell, Dynabook, MSI)', detail: 'Perform onsite hardware diagnostics, component replacements, and system assembly for enterprise and end-user devices, specializing in Dell products. Ensure high customer satisfaction through timely technical resolution and preventive maintenance.' },
-    { company: 'SIXSIGMA SYSTEMS Co., Ltd.', date: '2023 – 2024 (2566 – 2567)', title: 'IT Support Specialist (Onsite at Siam Toyota Manufacturing)', detail: 'Provided comprehensive hardware and software technical support for factory operations and office staff. Resolved system errors, maintained IT peripherals, and minimized operational downtime.' },
-    { company: 'People One Co., Ltd.', date: '2021 – 2023 (2564 – 2566)', title: 'IT Support Technician (Onsite at Bangkok Komatsu, Amata City Chonburi)', detail: 'Supported end-users with hardware repairs, software installations, and daily IT troubleshooting in an industrial environment.' },
-    { company: 'National Telecom Public Company Limited (NT)', date: '2020 – 2021 (2563 – 2564)', title: 'Internet Network Installer', detail: 'Installed, configured, and tested broadband internet networks and routers for residential and commercial clients.' }
-  ],
-  education: [
-    { institution: 'Bachelor of Business Administration (B.B.A.)', date: 'Graduated 2026 (2569)', degree: 'Major in Business Computer', detail: 'Completed coursework in Data Structures & Algorithms, Information Systems Security, Web Development, and E-Commerce Transaction Management. Built an IoT Management & Predictive Analytics capstone project.' },
-    { institution: 'High Vocational Certificate (ปวส.)', date: 'Faculty of Electronics', degree: 'Major in Computer Hardware Technology', detail: 'Focused on computer hardware architecture, electronic circuits, system diagnostics, repair, and network fundamentals.' }
   ]
 };
 
+let lang = 'en';
+let category = 'All';
 const $ = id => document.getElementById(id);
-const data = portfolioData;
 const escape = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tags = list => `<div class="tags">${list.map(x => `<span class="tag">${escape(x)}</span>`).join('')}</div>`;
-const link = ({label,url}) => /^https?:\/\//i.test(url) ? `<a class="btn" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>` : '';
+const linkBtn = ({label,url}) => /^https?:\/\//i.test(url) ? `<a class="btn" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>` : '';
 
-$('bio').textContent = data.bio;
-$('location').textContent = data.location;
-$('availability').textContent = data.availability;
-$('email').textContent = data.email;
-$('portrait-img').src = data.photo;
-$('download-resume').href = data.resumeFile;
-$('giant-name').textContent = data.name.toUpperCase();
-$('links').innerHTML = `<a class="btn primary" href="mailto:${escape(data.email)}">Send Email ↗</a><a class="btn" href="${escape(data.resumeFile)}" download>Download Resume ⬇</a>${data.links.map(link).join('')}`;
-$('footer').textContent = `© ${new Date().getFullYear()} ${data.name.toUpperCase()}`;
+$('portrait-img').src = baseMeta.photo;
+$('download-resume').href = baseMeta.resumeFile;
+$('giant-name').textContent = baseMeta.name.toUpperCase();
+$('email').textContent = baseMeta.email;
+$('footer').textContent = `© ${new Date().getFullYear()} ${baseMeta.name.toUpperCase()}`;
 
-/* Scramble Decode Role Ticker */
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const start = performance.now();
-  function decode(now) {
-    const n = Math.floor((now - start) / 34);
-    $('role').textContent = [...data.role].map((c,i) => i < n || c === ' ' ? c : '01#%+/'[Math.floor(Math.random()*6)]).join('');
-    if (n < data.role.length) requestAnimationFrame(decode);
-  }
-  requestAnimationFrame(decode);
+function applyLanguage() {
+  const d = i18n[lang];
+  document.documentElement.lang = lang;
+  $('lang-toggle').textContent = lang === 'en' ? '🌐 TH / EN' : '🌐 EN / TH';
+  $('lang-toggle').setAttribute('aria-pressed', lang === 'th');
+
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (d[k]) el.innerHTML = d[k];
+  });
+
+  $('availability').textContent = d.availability;
+  $('location').textContent = d.location;
+  $('hero-headline').innerHTML = d.headline;
+  $('role').textContent = d.role;
+  $('bio').textContent = d.bio;
+  $('links').innerHTML = `<a class="btn primary" href="mailto:${escape(baseMeta.email)}">${d.sendEmail}</a><a class="btn" href="${escape(baseMeta.resumeFile)}" download>${d.downloadResume}</a>${baseMeta.links.map(linkBtn).join('')}`;
+
+  updateMusicUI();
+  renderFilters();
+  renderProjects();
+  renderSkills();
+  renderTimeline();
 }
 
-/* 3D Parallax on Portrait & Orb + Ambient Spotlight */
+function scrambleRole(text) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('role').textContent = text;
+    return;
+  }
+  const start = performance.now();
+  function step(now) {
+    const n = Math.floor((now - start) / 28);
+    $('role').textContent = [...text].map((c,i) => i < n || c === ' ' ? c : '01#%+/'[Math.floor(Math.random()*6)]).join('');
+    if (n < text.length) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
 const orbBackdrop = $('orb-backdrop');
-const portraitImg = $('portrait-img');
+const spiritWrap = $('spirit-wrap');
 
 window.addEventListener('pointermove', e => {
   document.body.style.setProperty('--mx', `${e.clientX}px`);
   document.body.style.setProperty('--my', `${e.clientY}px`);
 
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && orbBackdrop && portraitImg) {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && orbBackdrop && spiritWrap) {
     const cx = (e.clientX / window.innerWidth - 0.5) * 2;
     const cy = (e.clientY / window.innerHeight - 0.5) * 2;
     orbBackdrop.style.transform = `translate(calc(-50% + ${cx * -16}px), calc(-52% + ${cy * -16}px))`;
-    portraitImg.style.transform = `translate3d(${cx * 10}px, ${cy * 6}px, 0)`;
+    spiritWrap.style.transform = `translate3d(${cx * 12}px, ${cy * 6}px, 0)`;
   }
 }, { passive: true });
 
-/* Scroll Progress */
 window.addEventListener('scroll', () => {
   const h = document.documentElement;
   const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
   $('scroll-progress').style.width = `${Math.min(100, Math.max(0, pct))}%`;
 }, { passive: true });
 
-/* Scroll Reveal */
 const revealObs = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -770,7 +1196,6 @@ const revealObs = new IntersectionObserver(entries => {
 }, { threshold: 0.1 });
 document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
-/* Live Clock */
 function tick() {
   const now = new Date();
   $('uptime').textContent = [now.getHours(), now.getMinutes(), now.getSeconds()]
@@ -778,14 +1203,19 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-/* Switch Cyber Violet <-> Emerald */
+$('lang-toggle').onclick = () => {
+  lang = lang === 'en' ? 'th' : 'en';
+  category = 'All';
+  applyLanguage();
+  scrambleRole(i18n[lang].role);
+};
+
 $('accent-toggle').onclick = () => {
   const isEmerald = document.documentElement.dataset.accent === 'emerald';
   document.documentElement.dataset.accent = isEmerald ? 'violet' : 'emerald';
   $('accent-toggle').textContent = isEmerald ? '● VIOLET' : '● EMERALD';
 };
 
-/* Light / Dark Theme */
 $('theme').onclick = () => {
   const light = document.documentElement.dataset.theme !== 'light';
   document.documentElement.dataset.theme = light ? 'light' : 'dark';
@@ -793,15 +1223,14 @@ $('theme').onclick = () => {
   $('theme').textContent = light ? '☾' : '☀';
 };
 
-/* Copy Email */
 let toastTimer;
 $('copy').onclick = async () => {
-  try { await navigator.clipboard.writeText(data.email); $('toast').textContent = 'Email copied to clipboard.'; }
-  catch { $('toast').textContent = `Copy this address: ${data.email}`; }
+  const msg = i18n[lang].copiedToast;
+  try { await navigator.clipboard.writeText(baseMeta.email); $('toast').textContent = msg; }
+  catch { $('toast').textContent = `${baseMeta.email}`; }
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').textContent = '', 4000);
 };
 
-/* SVG Topology & Project Diagrams */
 const diagrams = [
   '<rect x="38" y="26" width="144" height="86" rx="8"/><path d="M38 47h144m-97 21-13 12 13 12m50-24 13 12-13 12m-17-27-16 30"/><circle cx="50" cy="37" r="2"/><circle cx="60" cy="37" r="2"/>',
   '<rect x="78" y="40" width="64" height="55" rx="6"/><rect x="94" y="53" width="32" height="29" rx="3"/><path d="M60 52h18m-18 15h18m-18 15h18m64-30h18m-18 15h18m-18 15h18M96 40V24m14 16V24m14 16V24M96 95v16m14-16v16m14-16v16"/>',
@@ -809,21 +1238,25 @@ const diagrams = [
 ];
 $('topology').innerHTML = `<svg viewBox="0 0 440 268" aria-hidden="true"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="currentColor" stroke-opacity=".15"/></pattern></defs><path fill="url(#grid)" d="M0 0h440v268H0z"/><g fill="none" stroke="currentColor" stroke-opacity=".35"><path d="M110 73h48v58h35m54 0h35V73h48M110 194h48v-63m124 0v63h48"/></g><g fill="none" stroke="currentColor" stroke-width="1.6" class="data-flow"><path d="M110 73h48v58h35"/><path d="M330 73h-48v58h-35"/><path d="M110 194h48v-63h35"/><path d="M330 194h-48v-63h-35"/></g><g fill="none" stroke="currentColor" stroke-opacity=".8"><rect x="193" y="104" width="54" height="54" rx="9"/><rect x="204" y="115" width="32" height="32" rx="4" class="node-pulse"/><rect x="28" y="55" width="82" height="36" rx="5"/><rect x="330" y="55" width="82" height="36" rx="5"/><rect x="28" y="176" width="82" height="36" rx="5"/><rect x="330" y="176" width="82" height="36" rx="5"/></g><g fill="currentColor" text-anchor="middle" font-family="monospace" font-size="14"><text x="69" y="78">WEB</text><text x="371" y="78">IoT</text><text x="69" y="199">NETWORK</text><text x="371" y="199">DATA</text><text x="220" y="137">IT</text><text x="220" y="241">FIG 01 · SYSTEM DOMAINS</text><circle cx="158" cy="131" r="3.5" class="node-pulse"/><circle cx="282" cy="131" r="3.5" class="node-pulse"/></g></svg>`;
 
-/* Projects Filter & Cards */
-let category = 'All';
-const filters = ['All', ...data.categories];
-filters.forEach(label => {
-  const button = document.createElement('button');
-  button.className = 'btn'; button.textContent = label;
-  button.onclick = () => { category = label; renderProjects(); };
-  $('filters').append(button);
-});
+function renderFilters() {
+  const d = i18n[lang];
+  const list = ['All', ...d.categories];
+  $('filters').innerHTML = '';
+  list.forEach(key => {
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.textContent = key === 'All' ? d.filterAll : key;
+    btn.setAttribute('aria-pressed', key === category);
+    btn.onclick = () => { category = key; renderFilters(); renderProjects(); };
+    $('filters').append(btn);
+  });
+}
 
 function renderProjects() {
-  [...$('filters').children].forEach((b,i) => b.setAttribute('aria-pressed', filters[i] === category));
-  const visible = data.projects.map((p,i) => ({p,i})).filter(({p}) => category === 'All' || p.category === category);
-  $('count').textContent = `${String(visible.length).padStart(2,'0')} PROJECTS`;
-  $('cards').innerHTML = visible.map(({p,i}) => `<button class="card" data-index="${i}" aria-haspopup="dialog"><div class="art"><svg viewBox="0 0 220 135" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4">${diagrams[data.categories.indexOf(p.category)] || diagrams[0]}</g></svg></div><div class="card-body"><span class="label">${escape(p.category)} ↗</span><h3>${escape(p.title)}</h3><p class="muted">${escape(p.intro)}</p>${tags(p.stack)}</div></button>`).join('');
+  const d = i18n[lang];
+  const visible = d.projects.map((p,i) => ({p,i})).filter(({p}) => category === 'All' || p.category === category);
+  $('count').textContent = `${String(visible.length).padStart(2,'0')} ${d.countSuffix}`;
+  $('cards').innerHTML = visible.map(({p,i}) => `<button class="card" data-index="${i}" aria-haspopup="dialog"><div class="art"><svg viewBox="0 0 220 135" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4">${diagrams[d.categories.indexOf(p.category)] || diagrams[0]}</g></svg></div><div class="card-body"><span class="label">${escape(p.category)} ↗</span><h3>${escape(p.title)}</h3><p class="muted">${escape(p.intro)}</p>${tags(p.stack)}</div></button>`).join('');
 
   for (const card of $('cards').querySelectorAll('button')) {
     card.onpointermove = e => {
@@ -835,12 +1268,13 @@ function renderProjects() {
       card.style.setProperty('--x', '50%');
       card.style.setProperty('--y', '50%');
     };
-    card.onclick = () => openProject(data.projects[card.dataset.index]);
+    card.onclick = () => openProject(d.projects[card.dataset.index]);
   }
 }
 
 function openProject(p) {
-  $('detail-body').innerHTML = `<div class="label">${escape(p.category)}</div><h2 id="detail-title">${escape(p.title)}</h2><p class="muted">${escape(p.intro)}</p><h3 style="margin-top:16px">System architecture</h3><p class="muted">${escape(p.architecture)}</p>${tags(p.stack)}`;
+  const d = i18n[lang];
+  $('detail-body').innerHTML = `<div class="label">${escape(p.category)}</div><h2 id="detail-title">${escape(p.title)}</h2><p class="muted">${escape(p.intro)}</p><h3 style="margin-top:16px">${d.archTitle}</h3><p class="muted">${escape(p.architecture)}</p>${tags(p.stack)}`;
   $('detail').showModal(); $('close').focus();
 }
 $('close').onclick = () => $('detail').close();
@@ -851,11 +1285,184 @@ $('detail').onclick = e => {
   }
 };
 
-$('skill-list').innerHTML = data.skills.map(s => `<details open><summary>${escape(s.name)}</summary><p class="muted">${escape(s.detail)}</p>${tags(s.stack)}</details>`).join('');
-$('timeline').innerHTML = data.timeline.map(t => `<article class="milestone"><div class="label"><strong>${escape(t.company)}</strong> · ${escape(t.date)}</div><h3>${escape(t.title)}</h3><p class="muted">${escape(t.detail)}</p></article>`).join('');
-$('education-list').innerHTML = data.education.map(ed => `<article class="milestone"><div class="label"><strong>${escape(ed.institution)}</strong> · ${escape(ed.date)}</div><h3>${escape(ed.degree)}</h3><p class="muted">${escape(ed.detail)}</p></article>`).join('');
+function renderSkills() {
+  $('skill-list').innerHTML = i18n[lang].skills.map(s => `<details open><summary>${escape(s.name)}</summary><p class="muted">${escape(s.detail)}</p>${tags(s.stack)}</details>`).join('');
+}
+
+function renderTimeline() {
+  const d = i18n[lang];
+  $('timeline').innerHTML = d.timeline.map(t => `<article class="milestone"><div class="label"><strong>${escape(t.company)}</strong> · ${escape(t.date)}</div><h3>${escape(t.title)}</h3><p class="muted">${escape(t.detail)}</p></article>`).join('');
+  $('education-list').innerHTML = d.education.map(ed => `<article class="milestone"><div class="label"><strong>${escape(ed.institution)}</strong> · ${escape(ed.date)}</div><h3>${escape(ed.degree)}</h3><p class="muted">${escape(ed.detail)}</p></article>`).join('');
+}
+
+/* ================= FLOATING YOUTUBE VINYL PLAYER (10% INITIAL VOLUME) ================= */
+let ytPlayer = null;
+let ytReady = false;
+let isPlaying = false;
+let isMuted = false;
+let autoplayBlocked = false;
+let currentVol = 10;
+
+const musicDock = $('music-dock');
+const playBtn = $('music-play-btn');
+const vinylBadge = $('vinyl-badge');
+const muteBtn = $('music-mute-btn');
+const volSlider = $('music-vol');
+const volPct = $('music-vol-pct');
+const musicStatus = $('music-status');
+const minBtn = $('music-min-btn');
+
+function updateMusicUI() {
+  const d = i18n[lang];
+  const spinning = isPlaying && !isMuted && currentVol > 0;
+  musicDock.classList.toggle('playing', spinning);
+  vinylBadge.textContent = isPlaying ? '❚❚' : '▶';
+  muteBtn.textContent = (isMuted || currentVol === 0) ? '🔇' : '🔊';
+  volSlider.value = isMuted ? 0 : currentVol;
+  volPct.textContent = `${isMuted ? 0 : currentVol}%`;
+
+  if (!ytReady) {
+    musicStatus.textContent = 'LOADING...';
+  } else if (isMuted || currentVol === 0) {
+    musicStatus.textContent = d.musicMuted;
+  } else if (isPlaying) {
+    musicStatus.textContent = `${d.musicPlaying} · ${currentVol}%`;
+  } else if (autoplayBlocked) {
+    musicStatus.textContent = d.musicBlocked;
+  } else {
+    musicStatus.textContent = d.musicReady;
+  }
+}
+
+function startPlaybackAtVolume() {
+  if (!ytReady || !ytPlayer) return;
+  try {
+    if (isMuted || currentVol === 0) {
+      ytPlayer.mute();
+    } else {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(currentVol);
+    }
+    ytPlayer.playVideo();
+  } catch (_) {}
+}
+
+const ytTag = document.createElement('script');
+ytTag.src = 'https://www.youtube.com/iframe_api';
+document.head.appendChild(ytTag);
+
+window.onYouTubeIframeAPIReady = function() {
+  const safeOrigin = window.location.origin && window.location.origin.startsWith('http')
+    ? window.location.origin
+    : undefined;
+
+  ytPlayer = new YT.Player('yt-bgm-player', {
+    height: '16',
+    width: '16',
+    videoId: 'QTe4hNu8xPI',
+    playerVars: {
+      autoplay: 1,
+      loop: 1,
+      playlist: 'QTe4hNu8xPI',
+      start: 3143,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      modestbranding: 1,
+      rel: 0,
+      playsinline: 1,
+      ...(safeOrigin ? { origin: safeOrigin } : {})
+    },
+    events: {
+      onReady: e => {
+        ytReady = true;
+        e.target.setVolume(currentVol);
+        e.target.playVideo();
+        setTimeout(() => {
+          if (!isPlaying) {
+            autoplayBlocked = true;
+            updateMusicUI();
+          }
+        }, 900);
+        updateMusicUI();
+      },
+      onStateChange: e => {
+        if (e.data === YT.PlayerState.PLAYING) {
+          isPlaying = true;
+          autoplayBlocked = false;
+          if (!isMuted && currentVol > 0) {
+            ytPlayer.unMute();
+            ytPlayer.setVolume(currentVol);
+          }
+        } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
+          isPlaying = false;
+        }
+        updateMusicUI();
+      },
+      onError: () => {
+        musicStatus.textContent = window.location.protocol === 'file:' ? 'USE HTTP / GITHUB' : 'UNAVAILABLE';
+      }
+    }
+  });
+};
+
+function unlockAudio() {
+  if (ytReady && !isPlaying) {
+    startPlaybackAtVolume();
+  }
+}
+window.addEventListener('pointerdown', unlockAudio, { once: true });
+window.addEventListener('keydown', unlockAudio, { once: true });
+
+playBtn.onclick = () => {
+  if (!ytReady) return;
+  if (isPlaying) {
+    ytPlayer.pauseVideo();
+  } else {
+    startPlaybackAtVolume();
+  }
+};
+
+muteBtn.onclick = () => {
+  if (!ytReady) return;
+  isMuted = !isMuted;
+  if (isMuted) {
+    ytPlayer.mute();
+  } else {
+    if (currentVol === 0) currentVol = 10;
+    ytPlayer.unMute();
+    ytPlayer.setVolume(currentVol);
+    if (!isPlaying) ytPlayer.playVideo();
+  }
+  updateMusicUI();
+};
+
+volSlider.oninput = e => {
+  currentVol = Number(e.target.value);
+  if (ytReady) {
+    if (currentVol > 0 && isMuted) {
+      isMuted = false;
+      ytPlayer.unMute();
+    }
+    if (currentVol === 0) {
+      ytPlayer.mute();
+    } else {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(currentVol);
+      if (!isPlaying) ytPlayer.playVideo();
+    }
+  }
+  updateMusicUI();
+};
+
+minBtn.onclick = () => {
+  const collapsed = musicDock.classList.toggle('minimized');
+  minBtn.textContent = collapsed ? '+' : '−';
+};
+
 $('print').onclick = () => window.print();
-renderProjects();
+applyLanguage();
+scrambleRole(i18n[lang].role);
 </script>
 </body>
 </html>
