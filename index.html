@@ -404,7 +404,7 @@ html[lang="th"] .hero-headline{
   50%{transform:translateY(-9px)}
 }
 
-/* Giant Name Banner */
+/* Giant Name Banner (Spaced Below Buttons) */
 .hero-marquee-wrap{
   position:relative;z-index:4;
   width:min(1260px,calc(100% - 32px));
@@ -431,202 +431,6 @@ html[lang="th"] .hero-headline{
 }
 @keyframes shineText{
   to{background-position:220% center}
-}
-
-/* ================= FLOATING VINYL MUSIC PLAYER ================= */
-.music-dock{
-  position:fixed;
-  right:20px;
-  bottom:20px;
-  z-index:45;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:8px 12px 8px 9px;
-  border-radius:999px;
-  background:color-mix(in srgb,var(--panel) 84%,transparent);
-  backdrop-filter:blur(14px);
-  border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
-  box-shadow:0 12px 32px rgba(0,0,0,.45),0 0 22px -6px var(--accent-glow);
-  opacity:.9;
-  transition:opacity .25s ease,transform .25s ease,border-color .25s ease,padding .25s ease;
-}
-.music-dock:hover{
-  opacity:1;
-  border-color:var(--accent);
-  transform:translateY(-2px);
-}
-.music-dock.minimized{
-  padding:7px;
-  gap:0;
-}
-.music-dock.minimized .music-controls,
-.music-dock.minimized .music-meta{
-  display:none;
-}
-
-.vinyl-btn{
-  position:relative;
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  border:1.5px solid color-mix(in srgb,var(--accent-2) 60%,transparent);
-  padding:0;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  background:
-    radial-gradient(circle at center,var(--accent) 0%,var(--accent) 22%,#111115 24%,#1d1d24 38%,#111115 40%,#23232c 56%,#111115 58%,#1a1a22 100%);
-  box-shadow:0 0 14px var(--accent-glow);
-  animation:vinylSpin 4.5s linear infinite;
-  animation-play-state:paused;
-}
-.music-dock.playing .vinyl-btn{
-  animation-play-state:running;
-}
-@keyframes vinylSpin{
-  to{transform:rotate(360deg)}
-}
-.vinyl-btn::after{
-  content:'';
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#fff;
-  box-shadow:0 0 6px #fff;
-}
-.vinyl-state-badge{
-  position:absolute;
-  right:-2px;
-  bottom:-2px;
-  width:16px;
-  height:16px;
-  border-radius:50%;
-  background:var(--accent);
-  color:#fff;
-  font:700 9px var(--mono);
-  display:grid;
-  place-items:center;
-  border:1.5px solid var(--bg);
-}
-
-.music-meta{
-  display:flex;
-  flex-direction:column;
-  max-width:136px;
-  overflow:hidden;
-}
-.music-title{
-  font:700 11px var(--mono);
-  color:var(--ink);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.music-sub{
-  font:10px var(--mono);
-  color:var(--accent-2);
-  display:flex;
-  align-items:center;
-  gap:5px;
-}
-.eq-bars{
-  display:inline-flex;
-  align-items:flex-end;
-  gap:2px;
-  height:9px;
-}
-.eq-bars i{
-  display:block;
-  width:2px;
-  height:3px;
-  background:var(--accent-2);
-  border-radius:1px;
-}
-.music-dock.playing .eq-bars i:nth-child(1){animation:eqBounce .6s ease-in-out infinite}
-.music-dock.playing .eq-bars i:nth-child(2){animation:eqBounce .6s ease-in-out .2s infinite}
-.music-dock.playing .eq-bars i:nth-child(3){animation:eqBounce .6s ease-in-out .4s infinite}
-@keyframes eqBounce{
-  0%,100%{height:3px}
-  50%{height:9px}
-}
-
-.music-controls{
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-.mute-btn,.min-btn{
-  width:28px;
-  height:28px;
-  border-radius:50%;
-  border:1px solid var(--line);
-  background:var(--bg-soft);
-  color:var(--ink);
-  font:700 12px var(--mono);
-  display:grid;
-  place-items:center;
-  padding:0;
-  transition:border-color .2s,background-color .2s;
-}
-.mute-btn:hover,.min-btn:hover{
-  border-color:var(--accent);
-}
-.vol-wrap{
-  display:flex;
-  align-items:center;
-  gap:5px;
-}
-.vol-slider{
-  -webkit-appearance:none;
-  appearance:none;
-  width:64px;
-  height:4px;
-  border-radius:999px;
-  background:var(--line);
-  outline:none;
-  cursor:pointer;
-}
-.vol-slider::-webkit-slider-thumb{
-  -webkit-appearance:none;
-  appearance:none;
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  background:var(--accent-2);
-  border:2px solid #fff;
-  box-shadow:0 0 8px var(--accent);
-}
-.vol-slider::-moz-range-thumb{
-  width:12px;
-  height:12px;
-  border-radius:50%;
-  background:var(--accent-2);
-  border:2px solid #fff;
-}
-.vol-pct{
-  font:600 10px var(--mono);
-  color:var(--muted);
-  min-width:28px;
-  text-align:right;
-}
-
-/* Keep iframe small but active inside viewport corner so browsers don't throttle playback */
-.yt-frame-slot{
-  position:fixed;
-  right:20px;
-  bottom:74px;
-  width:16px;
-  height:16px;
-  opacity:.01;
-  pointer-events:none;
-  overflow:hidden;
-  z-index:1;
-}
-.yt-frame-slot iframe{
-  width:16px;
-  height:16px;
-  border:0;
 }
 
 /* ================= CONTENT SECTIONS ================= */
@@ -733,7 +537,7 @@ details p{margin-top:10px;font-size:14px;line-height:1.7}
 }
 .contact-actions{display:flex;flex-wrap:wrap;gap:12px}
 
-footer{padding:26px 0 76px;color:var(--muted);font:12px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{padding:26px 0;color:var(--muted);font:12px var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 dialog{
   width:min(620px,calc(100% - 24px));max-height:85vh;overflow:auto;
@@ -744,7 +548,7 @@ dialog{
 dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
 .close{float:right}
 .toast:not(:empty){
-  position:fixed;bottom:82px;right:20px;border:1px solid var(--accent);
+  position:fixed;bottom:20px;right:20px;border:1px solid var(--accent);
   background:var(--panel);padding:12px 18px;border-radius:8px;z-index:50;
   font:13px var(--mono);box-shadow:0 12px 28px rgba(0,0,0,.5);
 }
@@ -766,18 +570,15 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
   .nav-links{display:none}
   .skills-grid{grid-template-columns:1fr}
   .hire-orb{left:6%;bottom:24px;width:88px;height:88px}
-  .music-dock{right:12px;bottom:12px;padding:6px 10px 6px 7px}
-  .music-meta{max-width:86px}
-  .vol-slider{width:46px}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero,.dot,.orb-backdrop,.spirit-aura,.spirit-wrap,.tech-ring,.hire-orb,.giant-name,.data-flow,.node-pulse,.particles span,.vinyl-btn{animation:none!important}
+  .hero,.dot,.orb-backdrop,.spirit-aura,.spirit-wrap,.tech-ring,.hire-orb,.giant-name,.data-flow,.node-pulse,.particles span{animation:none!important}
   .reveal{opacity:1;transform:none}
 }
 @page{size:A4;margin:14mm}
 @media print{
   :root{--bg:#fff;--panel:#fff;--ink:#000;--muted:#333;--line:#ccc;--accent:#5b21b6}
-  header,.status-bar,.hero-btns,.filters,.schematic,.art,.hire-orb,.tech-ring,.spirit-aura,.particles,.scroll-progress,.ambient-glow,.music-dock,.yt-frame-slot,dialog,.toast,footer{display:none!important}
+  header,.status-bar,.hero-btns,.filters,.schematic,.art,.hire-orb,.tech-ring,.spirit-aura,.particles,.scroll-progress,.ambient-glow,dialog,.toast,footer{display:none!important}
   .hero{min-height:auto;background:none}
   .hero-stage{grid-template-columns:1.2fr .8fr;padding:0}
   .portrait-img{max-height:220px;mask-image:none;-webkit-mask-image:none}
@@ -789,33 +590,6 @@ dialog::backdrop{background:rgba(5,5,8,.82);backdrop-filter:blur(5px)}
 <body>
 <div class="scroll-progress" id="scroll-progress"></div>
 <div class="ambient-glow"></div>
-
-<!-- YouTube Player Container -->
-<div class="yt-frame-slot" aria-hidden="true">
-  <div id="yt-bgm-player"></div>
-</div>
-
-<!-- Floating Vinyl Turntable Music Player -->
-<aside class="music-dock" id="music-dock" aria-label="Background music player">
-  <button class="vinyl-btn" id="music-play-btn" title="Play / Pause Music" aria-label="Play or pause background music">
-    <span class="vinyl-state-badge" id="vinyl-badge">▶</span>
-  </button>
-  <div class="music-meta">
-    <span class="music-title" id="music-title">Groove Pop BGM</span>
-    <span class="music-sub">
-      <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span id="music-status" data-i18n="musicReady">CLICK TO PLAY</span>
-    </span>
-  </div>
-  <div class="music-controls">
-    <button class="mute-btn" id="music-mute-btn" title="Mute / Unmute" aria-label="Mute or unmute">🔊</button>
-    <div class="vol-wrap">
-      <input class="vol-slider" id="music-vol" type="range" min="0" max="100" value="10" aria-label="Music volume">
-      <span class="vol-pct" id="music-vol-pct">10%</span>
-    </div>
-  </div>
-  <button class="min-btn" id="music-min-btn" title="Minimize / Expand Player" aria-label="Toggle compact player">−</button>
-</aside>
 
 <header>
   <nav class="wrap" aria-label="Main navigation">
@@ -990,11 +764,6 @@ const i18n = {
     copyEmail: 'Copy Email',
     printPdf: 'Print PDF',
     hireMe: 'HIRE ME<br>NOW ↗',
-    musicReady: 'TAP DISC TO PLAY',
-    musicPlaying: 'PLAYING',
-    musicPaused: 'PAUSED',
-    musicMuted: 'MUTED',
-    musicBlocked: 'TAP DISC TO UNLOCK',
     sec1Label: '01 / SELECTED WORKS',
     sec1Title: 'Projects & Infrastructure',
     sec1Sub: 'Practical engineering across full-stack web apps, IoT telemetry, and enterprise IT support.',
@@ -1054,11 +823,6 @@ const i18n = {
     copyEmail: 'คัดลอกอีเมล',
     printPdf: 'พิมพ์ / บันทึก PDF',
     hireMe: 'พร้อม<br>ร่วมงาน ↗',
-    musicReady: 'กดแผ่นเสียงเพื่อเล่น',
-    musicPlaying: 'กำลังเล่นเพลง',
-    musicPaused: 'หยุดชั่วคราว',
-    musicMuted: 'ปิดเสียงอยู่',
-    musicBlocked: 'กดแผ่นเสียงเพื่อเปิดเสียง',
     sec1Label: '01 / ผลงานที่คัดสรร',
     sec1Title: 'โปรเจกต์และระบบโครงสร้าง',
     sec1Sub: 'ผลงานระบบจริงทั้งเว็บแอปพลิเคชัน ระบบ IoT วิเคราะห์ข้อมูล และงานสนับสนุนไอทีระดับองค์กร',
@@ -1144,7 +908,6 @@ function applyLanguage() {
   $('bio').textContent = d.bio;
   $('links').innerHTML = `<a class="btn primary" href="mailto:${escape(baseMeta.email)}">${d.sendEmail}</a><a class="btn" href="${escape(baseMeta.resumeFile)}" download>${d.downloadResume}</a>${baseMeta.links.map(linkBtn).join('')}`;
 
-  updateMusicUI();
   renderFilters();
   renderProjects();
   renderSkills();
@@ -1294,171 +1057,6 @@ function renderTimeline() {
   $('timeline').innerHTML = d.timeline.map(t => `<article class="milestone"><div class="label"><strong>${escape(t.company)}</strong> · ${escape(t.date)}</div><h3>${escape(t.title)}</h3><p class="muted">${escape(t.detail)}</p></article>`).join('');
   $('education-list').innerHTML = d.education.map(ed => `<article class="milestone"><div class="label"><strong>${escape(ed.institution)}</strong> · ${escape(ed.date)}</div><h3>${escape(ed.degree)}</h3><p class="muted">${escape(ed.detail)}</p></article>`).join('');
 }
-
-/* ================= FLOATING YOUTUBE VINYL PLAYER (10% INITIAL VOLUME) ================= */
-let ytPlayer = null;
-let ytReady = false;
-let isPlaying = false;
-let isMuted = false;
-let autoplayBlocked = false;
-let currentVol = 10;
-
-const musicDock = $('music-dock');
-const playBtn = $('music-play-btn');
-const vinylBadge = $('vinyl-badge');
-const muteBtn = $('music-mute-btn');
-const volSlider = $('music-vol');
-const volPct = $('music-vol-pct');
-const musicStatus = $('music-status');
-const minBtn = $('music-min-btn');
-
-function updateMusicUI() {
-  const d = i18n[lang];
-  const spinning = isPlaying && !isMuted && currentVol > 0;
-  musicDock.classList.toggle('playing', spinning);
-  vinylBadge.textContent = isPlaying ? '❚❚' : '▶';
-  muteBtn.textContent = (isMuted || currentVol === 0) ? '🔇' : '🔊';
-  volSlider.value = isMuted ? 0 : currentVol;
-  volPct.textContent = `${isMuted ? 0 : currentVol}%`;
-
-  if (!ytReady) {
-    musicStatus.textContent = 'LOADING...';
-  } else if (isMuted || currentVol === 0) {
-    musicStatus.textContent = d.musicMuted;
-  } else if (isPlaying) {
-    musicStatus.textContent = `${d.musicPlaying} · ${currentVol}%`;
-  } else if (autoplayBlocked) {
-    musicStatus.textContent = d.musicBlocked;
-  } else {
-    musicStatus.textContent = d.musicReady;
-  }
-}
-
-function startPlaybackAtVolume() {
-  if (!ytReady || !ytPlayer) return;
-  try {
-    if (isMuted || currentVol === 0) {
-      ytPlayer.mute();
-    } else {
-      ytPlayer.unMute();
-      ytPlayer.setVolume(currentVol);
-    }
-    ytPlayer.playVideo();
-  } catch (_) {}
-}
-
-const ytTag = document.createElement('script');
-ytTag.src = 'https://www.youtube.com/iframe_api';
-document.head.appendChild(ytTag);
-
-window.onYouTubeIframeAPIReady = function() {
-  const safeOrigin = window.location.origin && window.location.origin.startsWith('http')
-    ? window.location.origin
-    : undefined;
-
-  ytPlayer = new YT.Player('yt-bgm-player', {
-    height: '16',
-    width: '16',
-    videoId: 'QTe4hNu8xPI',
-    playerVars: {
-      autoplay: 1,
-      loop: 1,
-      playlist: 'QTe4hNu8xPI',
-      start: 3143,
-      controls: 0,
-      disablekb: 1,
-      fs: 0,
-      modestbranding: 1,
-      rel: 0,
-      playsinline: 1,
-      ...(safeOrigin ? { origin: safeOrigin } : {})
-    },
-    events: {
-      onReady: e => {
-        ytReady = true;
-        e.target.setVolume(currentVol);
-        e.target.playVideo();
-        setTimeout(() => {
-          if (!isPlaying) {
-            autoplayBlocked = true;
-            updateMusicUI();
-          }
-        }, 900);
-        updateMusicUI();
-      },
-      onStateChange: e => {
-        if (e.data === YT.PlayerState.PLAYING) {
-          isPlaying = true;
-          autoplayBlocked = false;
-          if (!isMuted && currentVol > 0) {
-            ytPlayer.unMute();
-            ytPlayer.setVolume(currentVol);
-          }
-        } else if (e.data === YT.PlayerState.PAUSED || e.data === YT.PlayerState.ENDED) {
-          isPlaying = false;
-        }
-        updateMusicUI();
-      },
-      onError: () => {
-        musicStatus.textContent = window.location.protocol === 'file:' ? 'USE HTTP / GITHUB' : 'UNAVAILABLE';
-      }
-    }
-  });
-};
-
-function unlockAudio() {
-  if (ytReady && !isPlaying) {
-    startPlaybackAtVolume();
-  }
-}
-window.addEventListener('pointerdown', unlockAudio, { once: true });
-window.addEventListener('keydown', unlockAudio, { once: true });
-
-playBtn.onclick = () => {
-  if (!ytReady) return;
-  if (isPlaying) {
-    ytPlayer.pauseVideo();
-  } else {
-    startPlaybackAtVolume();
-  }
-};
-
-muteBtn.onclick = () => {
-  if (!ytReady) return;
-  isMuted = !isMuted;
-  if (isMuted) {
-    ytPlayer.mute();
-  } else {
-    if (currentVol === 0) currentVol = 10;
-    ytPlayer.unMute();
-    ytPlayer.setVolume(currentVol);
-    if (!isPlaying) ytPlayer.playVideo();
-  }
-  updateMusicUI();
-};
-
-volSlider.oninput = e => {
-  currentVol = Number(e.target.value);
-  if (ytReady) {
-    if (currentVol > 0 && isMuted) {
-      isMuted = false;
-      ytPlayer.unMute();
-    }
-    if (currentVol === 0) {
-      ytPlayer.mute();
-    } else {
-      ytPlayer.unMute();
-      ytPlayer.setVolume(currentVol);
-      if (!isPlaying) ytPlayer.playVideo();
-    }
-  }
-  updateMusicUI();
-};
-
-minBtn.onclick = () => {
-  const collapsed = musicDock.classList.toggle('minimized');
-  minBtn.textContent = collapsed ? '+' : '−';
-};
 
 $('print').onclick = () => window.print();
 applyLanguage();
