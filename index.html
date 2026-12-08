@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nattakit Paksubsri — ICT Engineer</title>
+<style>
+:root{color-scheme:dark;--bg:#0a111b;--panel:#101b28;--ink:#eef4fa;--muted:#a5b5c7;--line:#263748;--accent:#54ead2;--grid:#23374955;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light;--bg:#edf5fa;--panel:#fff;--ink:#132638;--muted:#465a70;--line:#a9bfcd;--accent:#006b61;--grid:#7192a633}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
+button,a,summary{outline-offset:5px}
+:focus-visible{outline:2px solid var(--accent)}
+
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+header,.status{border-bottom:1px solid var(--line);background:var(--bg)}
+nav,.status .wrap,.actions,.filters,.section-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{min-height:74px;justify-content:space-between}
+.brand{font:700 18px var(--mono)}
+.brand b,.accent{color:var(--accent)}
+nav div{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav a,.btn{display:inline-flex;align-items:center;min-height:44px}
+nav div a{font-size:14px;color:var(--muted)}
+.btn{justify-content:center;gap:8px;border:1px solid var(--line);border-radius:7px;padding:0 14px;background:var(--panel);font-size:14px;font-weight:650}
+.primary,.filters button[aria-pressed=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.status .wrap{justify-content:space-between;min-height:44px;font:14px var(--mono);color:var(--muted);padding-block:8px}
+.dot{display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--accent)}
+
+.hero{background-image:radial-gradient(ellipse at 78% 48%,var(--grid),transparent 65%),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:auto,36px 36px,36px 36px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px;padding-block:76px}
+.eyebrow,.label{font:14px var(--mono);letter-spacing:.09em;color:var(--accent)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(36px,6.5vw,88px);line-height:1.05;letter-spacing:-.06em;margin:16px 0 10px;word-wrap:break-word}
+.role{font:clamp(15px,2.2vw,22px) var(--mono);color:var(--accent);min-height:2.5em}
+.hero p,.muted{color:var(--muted)}
+.hero p{max-width:540px;margin:10px 0 25px}
+
+.schematic{background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 22px 60px #0003;overflow:hidden;margin:0;width:100%}
+.schematic figcaption{border-bottom:1px solid var(--line);padding:13px 16px;font:14px var(--mono);display:flex;justify-content:space-between;gap:8px}
+.schematic svg,.art svg{display:block;width:100%;height:auto;color:var(--accent)}
+
+section.content{padding-block:52px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(28px,4vw,46px);line-height:1.12;letter-spacing:-.05em;margin:9px 0}
+.section-head{justify-content:space-between;margin-bottom:22px}
+.filters{margin-bottom:20px}
+
+/* Grid & Equal-Height Cards */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.card,details,.contact{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.card{
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start;
+  align-items:stretch;
+  height:100%;
+  text-align:left;
+  padding:0;
+  position:relative;
+  width:100%;
+  background:radial-gradient(300px circle at var(--x,50%) var(--y,50%),var(--grid),transparent),var(--panel);
+}
+.card:hover,.btn:hover{border-color:var(--accent)}
+.art{
+  width:100%;
+  height:142px;
+  flex-shrink:0;
+  overflow:hidden;
+  display:grid;
+  place-items:center;
+  background:var(--grid);
+  border-bottom:1px solid var(--line);
+}
+.art svg{width:220px;max-width:85%;height:135px}
+.card-body{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  padding:18px;
+}
+.card-body p.muted{flex:1}
+details,.contact{padding:18px}
+.card h3{font-size:21px;margin:6px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tag{font:12px var(--mono);padding:5px 7px;border:1px solid var(--line);border-radius:4px;color:var(--muted)}
+
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.journey-col-title{font:15px var(--mono);color:var(--accent);margin-bottom:18px;letter-spacing:.06em;text-transform:uppercase}
+.timeline{border-left:1px solid var(--line);margin-left:5px;padding-left:24px;display:grid;gap:22px}
+.milestone{position:relative}
+.milestone::before{content:'';position:absolute;left:-29px;top:8px;width:9px;height:9px;background:var(--accent);border-radius:50%}
+
+footer{padding:22px 0;color:var(--muted);font:14px var(--mono)}
+dialog{width:min(620px,calc(100% - 24px));max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:24px}
+dialog::backdrop{background:#030810bb}
+dialog .actions,.contact .actions{margin-top:16px}
+.close{float:right}
+.photo-frame{margin-top:14px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg);display:grid;place-items:center}
+.photo-frame img{display:block;width:100%;max-height:60vh;object-fit:contain}
+.toast:not(:empty){position:fixed;bottom:20px;right:20px;max-width:calc(100% - 40px);border:1px solid var(--accent);background:var(--panel);padding:12px 18px;border-radius:8px;z-index:2}
+
+/* Tablet & Small Laptop */
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:32px;padding-block:52px}
+  .schematic{max-width:560px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journey-grid{grid-template-columns:1fr;gap:32px}
+}
+
+/* Mobile */
+@media(max-width:600px){
+  .wrap{width:calc(100% - 32px)}
+  nav{padding-block:10px;gap:8px}
+  nav div{gap:14px;width:100%;justify-content:space-between}
+  .status .wrap{gap:6px 14px;font-size:12px}
+  .hero .wrap{padding-block:36px}
+  section.content{padding-block:38px}
+  .grid,.skills{grid-template-columns:1fr}
+  .role{min-height:0}
+  .actions .btn,.filters .btn{flex:1 1 auto}
+  dialog{padding:18px}
+}
+
+@page{size:A4;margin:14mm}
+@media print{
+  :root,:root[data-theme=light]{--bg:white;--panel:white;--ink:black;--muted:#333;--line:#bbb;--accent:#005b51}
+  header,.status,.actions,.filters,.schematic,.art,dialog,.toast,footer{display:none!important}
+  .wrap{width:100%}
+  .hero{background:none}
+  .hero .wrap{display:block;padding:0 0 12px}
+  h1{font-size:38px}
+  h2{font-size:25px}
+  section.content{padding-block:14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card,details,.milestone{break-inside:avoid}
+  .card{background:none}
+}
+</style>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="#top"><b>&gt;_</b> <span id="brand"></span></a><div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a><button class="btn" id="theme" aria-label="Light mode" aria-pressed="false">☀</button></div></nav></header>
+<div class="status"><div class="wrap"><span><i class="dot"></i><span id="availability"></span></span><span>LOCAL TIME <time id="uptime">00:00:00</time></span><span id="location"></span></div></div>
+<main id="top">
+<section class="hero"><div class="wrap"><div><div class="eyebrow">// PERSONAL PORTFOLIO</div><h1 id="name"></h1><div class="role"><span id="role" aria-hidden="true"></span><span class="accent" aria-hidden="true"></span></div><p id="bio"></p><div class="actions"><a class="btn primary" href="#projects">Explore projects ↘</a><a class="btn" id="download-resume" href="./Resume_Nattakit_Paksubsri.pdf" download>Download Resume (PDF) ⬇</a><button class="btn" id="view-photo" aria-haspopup="dialog">View Photo 🖼</button><button class="btn" id="copy">Copy email</button><button class="btn" id="print">Print / Save as PDF</button></div></div>
+<figure class="schematic"><figcaption><span>system_topology.svg</span><span class="accent">● ONLINE</span></figcaption><div id="topology"></div></figure></div></section>
+<section class="content" id="projects"><div class="wrap"><div class="section-head"><div><div class="label">01 / PROJECTS</div><h2>Selected work</h2><p class="muted">Practical systems across software, hardware, and infrastructure.</p></div><span class="label" id="count" role="status"></span></div><div class="filters" id="filters" aria-label="Filter projects" role="group"></div><div class="grid" id="cards"></div></div></section>
+<section class="content" id="skills"><div class="wrap"><div class="section-head"><div><div class="label">02 / TOOLKIT</div><h2>Technical skills</h2></div></div><div class="grid skills" id="skill-list"></div></div></section>
+<section class="content" id="journey"><div class="wrap"><div class="section-head"><div><div class="label">03 / JOURNEY</div><h2>Career &amp; education</h2></div></div>
+<div class="journey-grid">
+  <div><div class="journey-col-title">// Work Experience</div><div class="timeline" id="timeline"></div></div>
+  <div><div class="journey-col-title">// Education</div><div class="timeline" id="education-list"></div></div>
+</div>
+</div></section>
+<section class="content" id="contact"><div class="wrap contact"><div class="label">04 / CONTACT</div><h2>Get in touch</h2><p class="muted" id="email">nattakit253@gmail.com</p><div class="actions" id="links"><a class="btn primary" href="mailto:nattakit253@gmail.com">Send email ↗</a><a class="btn" href="./Resume_Nattakit_Paksubsri.pdf" download>Download Resume ⬇</a><a class="btn" href="https://github.com/nattakit253" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/nattakit-phaksubsri-448332292/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></div></section>
+</main>
+<footer class="wrap" id="footer"></footer>
+
+<!-- Project Detail Modal -->
+<dialog id="detail" aria-labelledby="detail-title"><button class="btn close" id="close" aria-label="Close project">×</button><div id="detail-body"></div></dialog>
+
+<!-- Profile Photo Popup Modal -->
+<dialog id="photo-modal" aria-labelledby="photo-title">
+  <button class="btn close" id="close-photo" aria-label="Close photo">×</button>
+  <div class="label">// PROFILE PHOTO</div>
+  <h3 id="photo-title" style="margin-top:4px">Nattakit Paksubsri</h3>
+  <div class="photo-frame">
+    <img id="profile-img" src="./B1.jpg" alt="Nattakit Paksubsri">
+  </div>
+  <div class="actions" style="justify-content:flex-end">
+    <button class="btn primary" id="close-photo-btn">Close</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+<script>
+const portfolioData = {
+  name: 'Nattakit Paksubsri',
+  handle: 'Nattakit Paksubsri',
+  role: 'IT Support Specialist / Onsite Service Engineer / Software Tester',
+  location: 'CHONBURI, TH',
+  availability: 'Available for Work',
+  photo: './B1.jpg',
+  resumeFile: './Resume_Nattakit_Paksubsri.pdf',
+  bio: 'Results-oriented IT Support Specialist with hands-on experience in hardware/software troubleshooting, onsite technical services (Dell, Dynabook, MSI), and network installation. A recent Business Computer graduate with strong analytical skills, software testing capabilities, and foundational web/IoT development knowledge. Proficient in English communication and committed to continuous learning and delivering reliable technical solutions.',
+  email: 'nattakit253@gmail.com',
+  links: [
+    { label: 'GitHub', url: 'https://github.com/nattakit253' },
+    { label: 'LinkedIn', url: 'https://www.linkedin.com/in/nattakit-phaksubsri-448332292/' }
+  ],
+  categories: ['Web & Full-Stack', 'IoT & Hardware', 'IT Support & Network'],
+  projects: [
+    { title: 'OSM Management System', category: 'Web & Full-Stack', intro: 'A full-stack web application for online store operations built with Next.js, Node.js, and MySQL, featuring role-based access control (CEO, Manager, Store).', architecture: 'A Next.js client communicates with a Node.js REST API that validates requests and manages inventory, orders, and user roles in MySQL.', stack: ['Next.js', 'Node.js', 'MySQL']},
+    { title: 'IoT Management & Predictive Analytics', category: 'IoT & Hardware', intro: 'An integrated IoT hardware and data monitoring system developed with Arduino IDE and Python for real-time tracking and predictive analytics.', architecture: 'Microcontrollers (ESP32/Arduino) read environmental sensors and transmit real-time telemetry to a Python analytics pipeline for threshold alerts and trend prediction.', stack: ['Arduino / ESP32', 'Sensors', 'Python']},
+    { title: 'Enterprise Onsite & Factory IT Support', category: 'IT Support & Network', intro: 'End-to-end hardware diagnostics, multi-brand system maintenance (Dell, Dynabook, MSI), and industrial network infrastructure deployment.', architecture: 'Structured diagnostics workflow covering component-level hardware replacement, OS deployment, and segmented factory/office LAN connectivity.', stack: ['Hardware Diagnostics', 'Dell / MSI', 'Network Setup']}
+  ],
+  skills: [
+    { name: 'Programming', stack: ['Python', 'C#', 'SQL', 'C++', 'JavaScript'], detail: 'Automation scripts, web application logic, database queries, and embedded microcontroller firmware.' },
+    { name: 'Frameworks & Databases', stack: ['React', 'Node.js', 'Next.js', 'Streamlit', 'MySQL'], detail: 'Full-stack web interfaces, REST APIs, data dashboards, and relational database management.' },
+    { name: 'IT Support & Infrastructure', stack: ['Windows OS', 'Hardware Repair', 'Dell / MSI', 'TCP/IP & LAN'], detail: 'Multi-brand hardware diagnostics, OS/software troubleshooting, onsite maintenance, and LAN/router setup.' },
+    { name: 'Tools, Testing & IoT', stack: ['Software Testing', 'ESP32 / Arduino', 'Git', 'AI Prompting'], detail: 'System & software testing, embedded IoT prototyping, version control, and AI workflow automation.' }
+  ],
+  timeline: [
+    { company: 'Asys Computer Co., Ltd.', date: '2024 (2567) – Present', title: 'Onsite Service Technician (Dell, Dynabook, MSI)', detail: 'Perform onsite hardware diagnostics, component replacements, and system assembly for enterprise and end-user devices, specializing in Dell products. Ensure high customer satisfaction through timely technical resolution and preventive maintenance.' },
+    { company: 'SIXSIGMA SYSTEMS Co., Ltd.', date: '2023 – 2024 (2566 – 2567)', title: 'IT Support Specialist (Onsite at Siam Toyota Manufacturing)', detail: 'Provided comprehensive hardware and software technical support for factory operations and office staff. Resolved system errors, maintained IT peripherals, and minimized operational downtime.' },
+    { company: 'People One Co., Ltd.', date: '2021 – 2023 (2564 – 2566)', title: 'IT Support Technician (Onsite at Bangkok Komatsu, Amata City Chonburi)', detail: 'Supported end-users with hardware repairs, software installations, and daily IT troubleshooting in an industrial environment.' },
+    { company: 'National Telecom Public Company Limited (NT)', date: '2020 – 2021 (2563 – 2564)', title: 'Internet Network Installer', detail: 'Installed, configured, and tested broadband internet networks and routers for residential and commercial clients.' }
+  ],
+  education: [
+    { institution: 'Bachelor of Business Administration (B.B.A.)', date: 'Graduated 2026 (2569)', degree: 'Major in Business Computer', detail: 'Completed coursework in Data Structures & Algorithms, Information Systems Security, Web Development, and E-Commerce Transaction Management. Built an IoT Management & Predictive Analytics capstone project.' },
+    { institution: 'High Vocational Certificate (ปวส.)', date: 'Faculty of Electronics', degree: 'Major in Computer Hardware Technology', detail: 'Focused on computer hardware architecture, electronic circuits, system diagnostics, repair, and network fundamentals.' }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const data = portfolioData;
+const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tags = list => `<div class="tags">${list.map(x => `<span class="tag">${escape(x)}</span>`).join('')}</div>`;
+const link = ({label,url}) => /^https?:\/\//i.test(url) ? `<a class="btn" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)} ↗</a>` : '';
+for (const key of ['name','brand','bio','location','availability','email']) $(key).textContent = key === 'brand' ? data.handle : data[key];
+$('profile-img').src = data.photo;
+$('download-resume').href = data.resumeFile;
+document.title = `${data.name} — ${data.role}`;
+$('role').parentElement.setAttribute('aria-label', data.role);
+$('role').textContent = data.role;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const start = performance.now();
+  function decode(now) {
+    const n = Math.floor((now-start)/42);
+    $('role').textContent = [...data.role].map((c,i) => i<n || c===' ' ? c : '01#%+/'[Math.floor(Math.random()*6)]).join('');
+    if(n<data.role.length) requestAnimationFrame(decode);
+  }
+  requestAnimationFrame(decode);
+}
+$('links').innerHTML = `<a class="btn primary" href="mailto:${escape(data.email)}">Send email ↗</a><a class="btn" href="${escape(data.resumeFile)}" download>Download Resume ⬇</a>${data.links.map(link).join('')}`;
+$('footer').textContent = `© ${new Date().getFullYear()} ${data.name} · Personal Portfolio`;
+
+function tick(){
+  const now = new Date();
+  $('uptime').textContent = [now.getHours(), now.getMinutes(), now.getSeconds()]
+    .map(x => String(x).padStart(2, '0'))
+    .join(':');
+}
+tick(); setInterval(tick, 1000);
+
+const photoModal = $('photo-modal');
+$('view-photo').onclick = () => { photoModal.showModal(); $('close-photo').focus(); };
+$('close-photo').onclick = () => photoModal.close();
+$('close-photo-btn').onclick = () => photoModal.close();
+photoModal.onclick = e => {
+  if (e.target === photoModal) {
+    const r = photoModal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) photoModal.close();
+  }
+};
+
+$('theme').onclick = () => {
+  const light = document.documentElement.dataset.theme !== 'light';
+  document.documentElement.dataset.theme = light ? 'light' : 'dark';
+  $('theme').setAttribute('aria-pressed',light);
+  $('theme').textContent = light ? '☾' : '☀';
+};
+let toastTimer;
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(data.email); $('toast').textContent = 'Email copied to clipboard.'; }
+  catch { $('toast').textContent = `Copy this address: ${data.email}`; }
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=> $('toast').textContent='',4500);
+};
+const diagrams = [
+  '<rect x="38" y="26" width="144" height="86" rx="8"/><path d="M38 47h144m-97 21-13 12 13 12m50-24 13 12-13 12m-17-27-16 30"/><circle cx="50" cy="37" r="2"/><circle cx="60" cy="37" r="2"/>',
+  '<rect x="78" y="40" width="64" height="55" rx="6"/><rect x="94" y="53" width="32" height="29" rx="3"/><path d="M60 52h18m-18 15h18m-18 15h18m64-30h18m-18 15h18m-18 15h18M96 40V24m14 16V24m14 16V24M96 95v16m14-16v16m14-16v16"/>',
+  '<path d="M110 48v24m-58 20V72h116v20"/><rect x="87" y="26" width="46" height="22" rx="5"/><rect x="31" y="92" width="42" height="22" rx="5"/><rect x="89" y="92" width="42" height="22" rx="5"/><rect x="147" y="92" width="42" height="22" rx="5"/><path d="M110 72v20"/>'
+];
+$('topology').innerHTML = `<svg viewBox="0 0 440 268" aria-hidden="true"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0v22" fill="none" stroke="currentColor" stroke-opacity=".15"/></pattern></defs><path fill="url(#grid)" d="M0 0h440v268H0z"/><g fill="none" stroke="currentColor" stroke-opacity=".65"><path d="M110 73h48v58h35m54 0h35V73h48M110 194h48v-63m124 0v63h48"/><rect x="193" y="104" width="54" height="54" rx="9"/><rect x="204" y="115" width="32" height="32" rx="4"/><rect x="28" y="55" width="82" height="36" rx="5"/><rect x="330" y="55" width="82" height="36" rx="5"/><rect x="28" y="176" width="82" height="36" rx="5"/><rect x="330" y="176" width="82" height="36" rx="5"/></g><g fill="currentColor" text-anchor="middle" font-family="monospace" font-size="14"><text x="69" y="78">WEB</text><text x="371" y="78">IoT</text><text x="69" y="199">NETWORK</text><text x="371" y="199">DATA</text><text x="220" y="137">AM</text><text x="220" y="241">FIG 01 · ENGINEERING DOMAINS</text><circle cx="158" cy="131" r="3"/><circle cx="282" cy="131" r="3"/></g></svg>`;
+let category = 'All';
+const filters = ['All', ...data.categories];
+filters.forEach(label => {
+  const button = document.createElement('button');
+  button.className = 'btn'; button.textContent = label;
+  button.onclick = () => { category=label; renderProjects(); };
+  $('filters').append(button);
+});
+function renderProjects(){
+  [...$('filters').children].forEach((button,i) => button.setAttribute('aria-pressed', filters[i]===category));
+  const visible = data.projects.map((p,i)=>({p,i})).filter(({p})=>category==='All'||p.category===category);
+  $('count').textContent = `${String(visible.length).padStart(2,'0')} PROJECTS`;
+  $('cards').innerHTML = visible.map(({p,i})=>`<button class="card" data-index="${i}" aria-haspopup="dialog"><div class="art"><svg viewBox="0 0 220 135" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4">${diagrams[data.categories.indexOf(p.category)] || diagrams[0]}</g></svg></div><div class="card-body"><span class="label">${escape(p.category)} ↗</span><h3>${escape(p.title)}</h3><p class="muted">${escape(p.intro)}</p>${tags(p.stack)}</div></button>`).join('') || '<p class="muted">No projects in this category yet.</p>';
+  for(const card of $('cards').querySelectorAll('button')){
+    card.onpointermove = e => {const r=card.getBoundingClientRect();card.style.setProperty('--x',`${e.clientX-r.left}px`);card.style.setProperty('--y',`${e.clientY-r.top}px`);};
+    card.onclick = () => openProject(data.projects[card.dataset.index]);
+  }
+}
+function openProject(p){
+  const actions = link({label:'Source Code (GitHub)',url:p.source})+link({label:'Live Demo / Video',url:p.demo});
+  $('detail-body').innerHTML = `<div class="label">${escape(p.category)}</div><h2 id="detail-title">${escape(p.title)}</h2><p class="muted">${escape(p.intro)}</p><h3 style="margin-top:16px">System architecture</h3><p class="muted">${escape(p.architecture)}</p>${tags(p.stack)}<div class="actions">${actions || '<p class="muted">.............</p>'}</div>`;
+  $('detail').showModal(); $('close').focus();
+}
+$('close').onclick = () => $('detail').close();
+$('detail').onclick = e => { if(e.target===$('detail')) {const r=$('detail').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) $('detail').close();} };
+$('skill-list').innerHTML = data.skills.map(s=>`<details><summary>${escape(s.name)}</summary><p class="muted">${escape(s.detail)}</p>${tags(s.stack)}</details>`).join('');
+$('timeline').innerHTML = data.timeline.map(t=>`<article class="milestone"><div class="label"><strong>${escape(t.company)}</strong> | <em>${escape(t.date)}</em></div><h3>${escape(t.title)}</h3><p class="muted">${escape(t.detail)}</p></article>`).join('');
+$('education-list').innerHTML = data.education.map(ed=>`<article class="milestone"><div class="label"><strong>${escape(ed.institution)}</strong> | <em>${escape(ed.date)}</em></div><h3>${escape(ed.degree)}</h3><p class="muted">${escape(ed.detail)}</p></article>`).join('');
+let restorePrint;
+addEventListener('beforeprint',()=>{
+  if(restorePrint) return;
+  const previous=category, closed=[...document.querySelectorAll('details:not([open])')];
+  restorePrint=()=>{category=previous;renderProjects();closed.forEach(d=>d.open=false);restorePrint=null;};
+  category='All'; renderProjects(); closed.forEach(d=>d.open=true);
+});
+addEventListener('afterprint',()=>restorePrint?.());
+$('print').onclick = () => window.print();
+renderProjects();
+</script>
+</body>
+</html>
